@@ -6,7 +6,8 @@
 |---|---|---|---|
 | 1 | https://youtu.be/fKWrY-Wbq2A | Criação das VMs (Windows 10 Pro e Ubuntu Server 24.04 com OpenSSH, 4 GB de RAM, NAT), instalação do agente Wazuh no Windows (MSI) e no Linux (DEB), exploração dos eventos em *Discover* e instalação do **Sysmon** no Windows e no Linux, enviando os logs ao Wazuh | `01-ambiente`, `02-configuracao` |
 | 2 | https://youtu.be/QXzg8UU-4l0 | Geração de atividade (contas, grupos, login, SSH) e **como ler** os eventos 4720, 4726, 4732, 4624 e os logs SSH/Sysmon no Discover | `03-simulacao`, `04-deteccao` |
-| 3 a 6 | _a preencher_ | _aguardando transcrições_ | |
+| 3 | https://youtu.be/e7453Rhj1_o | Primeiro dashboard no Wazuh: painéis Metric (falha de logon 4625), Line (mudanças de conta) e Data table (falhas de SSH); atualização da lista de campos do index pattern | `04-deteccao/dashboards` |
+| 4 a 6 | _a preencher_ | _aguardando transcrições_ | |
 
 ## Documentação
 - Ultimate Windows Security (referência dos Event IDs): https://www.ultimatewindowssecurity.com

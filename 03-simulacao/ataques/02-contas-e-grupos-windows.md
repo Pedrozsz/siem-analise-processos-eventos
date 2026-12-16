@@ -26,6 +26,10 @@
 
 > ⚠️ **Ajuste ao que você executou.** No vídeo de referência a conta Convidado é *habilitada*; no seu lab você pode ter *criado* uma conta de convidado. Edite a tabela com os comandos e nomes **reais** e anote o horário de cada um.
 
+## Falhas de login (evento 4625)
+
+No console da WindowsVM, tente entrar com a **senha errada 3 vezes** (a tela de login do próprio Windows). Isso gera 3 eventos 4625.
+
 ## Login para gerar o evento 4624
 
 Faça um login interativo pelo console da VM e outro por RDP, para comparar o tipo de logon nos eventos.
@@ -38,4 +42,5 @@ Faça um login interativo pelo console da VM e outro por RDP, para comparar o ti
 | Conta excluída | **4726** |
 | Membro adicionado a grupo local | **4732** |
 | Login bem-sucedido | **4624** |
+| Falha de login | **4625** |
 | Conta habilitada / senha alterada ou redefinida / membro removido de grupo | 4722 / 4723 e 4724 / 4733 (não mostrados no vídeo; confira no seu lab) |

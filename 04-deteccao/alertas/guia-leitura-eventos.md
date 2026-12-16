@@ -16,6 +16,8 @@ Como encontrar e interpretar, no dashboard, cada evento gerado em `03-simulacao/
 | **4720** | Conta de usuário criada | *Subject* = quem criou. *New Account* = nome e SID. *Attributes*: Primary Group ID, UAC antigo e novo. |
 | **4732** | Membro adicionado a grupo local com segurança | *Subject* = quem adicionou. *Member* = **só o SID**, sem nome. *Group* = nome do grupo (Administrators). |
 | **4624** | Logon bem-sucedido | Tipo de logon, conta, estação de trabalho, processo e pacote de autenticação. |
+| **4625** | Falha de logon | Conta usada, tipo de logon e motivo da falha. Várias seguidas indicam tentativa de adivinhar senha. |
+| **4733** | Membro removido de grupo local | Igual ao 4732, mas na remoção. |
 
 ### Como interpretar os campos importantes
 

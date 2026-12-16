@@ -5,7 +5,7 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | Subpasta | Guarde aqui |
 |---|---|
 | `alertas/` | Guia de leitura, alertas exportados (JSON) e a tabela de resumo |
-| `dashboards/` | Filtros/queries usados e descrição das visualizações |
+| `dashboards/` | [Dashboard de 3 painéis](dashboards/painel-soc-basico.md): queries e passo a passo |
 
 ## Resumo da detecção (preencha com o seu lab)
 
@@ -15,6 +15,8 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | Conta excluída | Windows | Security 4726 | `data.win.system.eventID: 4726` | |
 | Adicionada ao grupo Administradores | Windows | Security 4732 | `data.win.system.eventID: 4732` | |
 | Login bem-sucedido (console / RDP) | Windows | Security 4624 | `data.win.system.eventID: 4624` | |
+| Falha de login | Windows | Security 4625 | `data.win.system.eventID: 4625` | |
+| Membro removido de grupo | Windows | Security 4733 | `data.win.system.eventID: 4733` | |
 | SSH com usuário inexistente | Ubuntu | `sshd` | `invalid user` | |
 | SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
 | SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
@@ -40,3 +42,8 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
 | `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
 | `12-alertas-regras-custom.png` | Alertas gerados pelas **suas regras personalizadas** (`rule.id` 100xxx) |
+| `13-refresh-field-list.png` | *Index patterns → wazuh-archives → Refresh field list* (se foi necessário) |
+| `14-painel-failed-logon.png` | Painel Metric "Failed Windows Logon" com a query visível |
+| `15-painel-account-changes.png` | Painel de linha "Windows account changes over time", dividido por Event ID |
+| `16-painel-ssh-tabela.png` | Tabela "Linux failed SSH authentication activity" com IP de origem |
+| `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
