@@ -8,6 +8,7 @@ Arquivo: [`local_rules.xml`](local_rules.xml). No servidor fica em `/var/ossec/e
 |---|---|---|
 | `100001` | Exemplo que já vem no Wazuh | SSH com falha vindo do IP `1.1.1.1`. **Não é disparada pelo lab** (o IP do atacante é `192.168.197.130`). |
 | **`100200`** | **Criada no projeto** | Alerta quando a conta **Guest (Convidado)** do Windows é **habilitada** |
+| **`100101`** | **Criada no projeto** | **3 falhas de login SSH** do mesmo IP em 120 s (força bruta) |
 
 ## Regra 100200: Guest account habilitada
 
@@ -25,7 +26,22 @@ Arquivo: [`local_rules.xml`](local_rules.xml). No servidor fica em `/var/ossec/e
 
 > 💡 A descrição da regra contém um prefixo (`MYDFIR-Steven`) herdado do vídeo de referência. Para o seu write-up você pode trocar por um nome seu e recarregar as regras.
 
-## Como a regra foi depurada (lição aprendida)
+## Regra 100101: múltiplas falhas de SSH (força bruta)
+
+| Elemento | Valor | Significado |
+|---|---|---|
+| `id` / `level` | `100101` / `10` | Importância alta |
+| `if_matched_sid` | `5760` | Conta ocorrências da regra nativa de **falha de autenticação SSH** |
+| `frequency` / `timeframe` | `3` / `120` | **3 falhas em 120 segundos** |
+| `same_source_ip` | — | As falhas precisam vir do **mesmo IP** |
+| `mitre` | `T1110` | *Brute Force* |
+| `group` | `authentication_failed, ssh_bruteforce, credential_access` | Classificação |
+
+**Por que existe:** sem ela, o Wazuh gera alertas separados por falha (senha errada, conexão encerrada, falha de PAM) mas nada que diga "isso é força bruta". Esta regra resume as três falhas em **um alerta** e é o **gatilho do Active Response** (ver [`06-resposta/active-response/`](../../06-resposta/active-response/)).
+
+> A regra foi rascunhada com ajuda de IA (pedido: "regra para ≥ 3 falhas de login SSH") e testada no lab.
+
+## Como a regra 100200 foi depurada (lição aprendida)
 
 O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobriu:
 
@@ -50,3 +66,4 @@ O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobr
 |---|---|
 | `02-configuracao/12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` |
 | `04-deteccao/12-alertas-regras-custom.png` | Alerta **100200** disparado, com `rule.id`, nível 12 e descrição |
+| `04-deteccao/22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures...*), nível 10 |
