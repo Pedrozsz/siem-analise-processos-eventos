@@ -8,7 +8,7 @@
 | UbuntuLinux | `ubuntu-vitima` | 192.168.197.129 | Vítima | **Sim** |
 | WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
-Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24` (indicar no print se é NAT ou host-only).
+Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
 
 ```
  [WindowsVM] ── ataque ──► [UbuntuLinux]
@@ -69,8 +69,6 @@ Opcional no Windows: habilitar a Área de Trabalho Remota (RDP) para trabalhar n
 
 - Dashboard → **Agents**: os dois agentes devem estar **Active** (pode levar de 30 s a 1 min e exigir atualizar a página).
 - No servidor: `sudo /var/ossec/bin/agent_control -l`
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/01-ambiente/`)
 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
