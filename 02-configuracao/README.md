@@ -54,8 +54,10 @@ Reiniciar o serviço **Wazuh** em `services.msc`.
 
 1. Seguir as instruções de instalação para Ubuntu do repositório **Sysinternals/SysmonForLinux** (adicionar o repositório da Microsoft).
 2. `sudo apt-get update` e `sudo apt-get install sysmonforlinux`.
-3. Baixar uma configuração do Sysmon for Linux (o vídeo usa uma chamada `collect-all`, que coleta todos os eventos) e instalar:
+3. Baixar a configuração `collect-all` do repositório **microsoft/MSTIC-Sysmon** (coleta todos os eventos) e instalar:
    ```bash
+   wget https://raw.githubusercontent.com/microsoft/MSTIC-Sysmon/refs/heads/main/linux/configs/collect-all.xml
+   ls -la collect-all.xml
    sudo sysmon -i collect-all.xml
    ```
 4. Os eventos ficam em `/var/log/syslog`. Teste: `tail /var/log/syslog` deve mostrar linhas com `sysmon` e `EventID 11`.
