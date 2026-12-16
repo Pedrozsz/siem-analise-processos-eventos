@@ -19,6 +19,16 @@
 
 > Se você repetiu o passo 1 várias vezes para simular força bruta, anote **quantas tentativas** e o **horário**.
 
+## Teste da regra de força bruta (100101) e do Active Response
+
+Para disparar a regra `100101`, são necessárias **3 falhas de login SSH em até 120 s** a partir do mesmo IP. Pode ser com o usuário real, errando a senha 3 vezes:
+
+```powershell
+ssh <usuario_real>@192.168.197.129    # errar a senha 3 vezes
+```
+
+Com o Active Response ativo ([`06-resposta/active-response/`](../../06-resposta/active-response/)), a UbuntuLinux passa a **bloquear** o IP `192.168.197.130`. Para provar, deixe `ping -t 192.168.197.129` rodando em outra janela: ele deve parar de responder.
+
 ## O que esperar nos logs da vítima (`/var/log/auth.log` / eventos do Wazuh)
 
 | Situação | Mensagem típica |

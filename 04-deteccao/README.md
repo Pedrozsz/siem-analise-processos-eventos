@@ -21,6 +21,8 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
 | SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
 | Comandos na sessão SSH | Ubuntu | Sysmon for Linux | `whoami`, `passwd` | |
+| 3 falhas de SSH em 120 s (força bruta) | Ubuntu | `sshd` | `rule.id: 100101` | **100101** / 10 |
+| Bloqueio automático do IP | Ubuntu | Active Response | `Host blocked by firewall-drop` | |
 | Conta Guest habilitada | Windows | Security 4722 | `rule.id: 100200` | **100200** / 12 |
 | Arquivo alterado / excluído | Windows e Ubuntu | FIM (syscheck) | `rule.groups: syscheck` | |
 
@@ -29,6 +31,7 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | `rule.id` | Nível | O que detecta | Evento base | MITRE |
 |---|---|---|---|---|
 | **100200** | 12 | Conta **Guest** do Windows habilitada | Security 4722 | T1078 |
+| **100101** | 10 | **3 falhas de SSH** do mesmo IP em 120 s (força bruta) | sshd (regra 5760) | T1110 |
 
 XML e explicação em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/). Quando a conta Guest é habilitada, disparam **duas** coisas: o alerta nativo genérico (`60109`, qualquer conta habilitada ou criada) e o **100200**, específico para a Guest.
 
@@ -66,3 +69,4 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
 | `19-fim-windows-excluido.png` | FIM (agente Windows): *File deleted* |
 | `20-fim-linux-alterado.png` | FIM (agente Linux): *Integrity checksum changed* |
 | `21-fim-linux-excluido.png` | FIM (agente Linux): *File deleted* |
+| `22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures observed from the same source IP*), nível 10 |

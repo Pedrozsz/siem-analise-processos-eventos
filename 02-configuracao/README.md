@@ -72,7 +72,7 @@ Detalhes e comandos em [`fim-syscheck.md`](fim-syscheck.md): pasta `company-data
 
 ## 4. Regras customizadas
 
-Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules.xml). A regra **`100200`** (nível 12) alerta quando a conta **Guest** do Windows é habilitada (evento 4722). Explicação, depuração e teste em [`regras-customizadas/README.md`](regras-customizadas/README.md).
+Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules.xml). Duas regras próprias: **`100200`** (nível 12), conta **Guest** do Windows habilitada (evento 4722); e **`100101`** (nível 10), **3 falhas de login SSH em 120 s** do mesmo IP, que aciona o Active Response. Explicação, depuração e teste em [`regras-customizadas/README.md`](regras-customizadas/README.md).
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/`)
 
@@ -90,3 +90,4 @@ Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules
 | `10-fim-config-windows.png` | `<syscheck>` do `ossec.conf` do Windows com a nova pasta | WindowsVM |
 | `11-fim-config-linux.png` | `<syscheck>` do `ossec.conf` do Linux com `/opt/company-data` | UbuntuLinux |
 | `12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` | navegador |
+| `13-regra-100101-dashboard.png` | O mesmo arquivo com a regra `100101` | navegador |

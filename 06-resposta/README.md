@@ -1,23 +1,11 @@
 # 06 · Resposta
 
-Ações tomadas ou automatizadas depois da detecção.
+Ações automatizadas pelo Wazuh depois da detecção.
 
-| Subpasta | Guarde aqui |
+| Pasta | Conteúdo |
 |---|---|
-| `active-response/` | Configuração do Active Response (bloqueio automático do IP atacante, por exemplo) e testes |
+| [`active-response/`](active-response/) | Bloqueio automático do IP atacante (`firewall-drop`) após 3 falhas de SSH: configuração, teste e como desfazer |
 
-## O que documentar
-1. Qual ação foi configurada (ex.: bloquear `192.168.197.130` com `firewall-drop`) e por quanto tempo.
-2. Prova de que a ação disparou e de que o ataque deixou de funcionar.
-3. Recomendações de mitigação (senhas fortes, bloqueio de root via SSH, fail2ban, etc.).
+Resumo: a regra personalizada **100101** detecta força bruta por SSH e o **Active Response** executa `firewall-drop` na UbuntuLinux, bloqueando `192.168.197.130`.
 
-> ⚠️ **A confirmar com os vídeos de referência:** se o projeto inclui Active Response.
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/06-resposta/`)
-
-| Arquivo | O que deve aparecer |
-|---|---|
-| `01-config-active-response.png` | Bloco `<active-response>` no `ossec.conf` do servidor |
-| `02-alerta-resposta.png` | Alerta do Wazuh indicando a execução da ação |
-| `03-ip-bloqueado.png` | Regra de bloqueio na vítima (por exemplo `sudo iptables -L`) |
-| `04-ataque-bloqueado.png` | Nova tentativa do ataque falhando na WindowsVM |
+Os prints necessários estão na tabela do fim de [`active-response/README.md`](active-response/README.md) (salvar em `05-evidencias/screenshots/06-resposta/`).
