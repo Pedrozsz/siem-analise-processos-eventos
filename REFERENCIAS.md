@@ -11,4 +11,5 @@
 - Wazuh: https://documentation.wazuh.com
 - Sysmon (Microsoft Learn): https://learn.microsoft.com/sysinternals/downloads/sysmon
 - Sysmon for Linux: https://github.com/Sysinternals/SysmonForLinux
+- Configuração `collect-all` do Sysmon for Linux (MSTIC-Sysmon): https://raw.githubusercontent.com/microsoft/MSTIC-Sysmon/refs/heads/main/linux/configs/collect-all.xml
 - Configuração modular do Sysmon (Olaf Hartong): https://github.com/olafhartong/sysmon-modular
