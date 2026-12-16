@@ -40,7 +40,9 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 - [x] Vídeo 1 incorporado (agentes Windows/Linux e Sysmon)
 - [x] Vídeo 2 incorporado (atividade em contas/SSH e leitura dos eventos)
 - [x] Vídeo 3 incorporado (dashboard de 3 painéis)
-- [ ] Vídeos 4 a 6 (aguardando transcrições)
-- [ ] Cenário de ataque, regras personalizadas e alertas do seu lab
+- [x] Vídeo 4 incorporado (FIM e regra personalizada 100200)
+- [ ] Vídeos 5 e 6 (aguardando transcrições)
+- [x] `local_rules.xml` do lab (regra 100200)
+- [ ] Alertas/`rule.id` reais das demais detecções
 - [ ] Prints e logs de prova
 - [ ] Relatório final

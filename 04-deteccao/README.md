@@ -21,10 +21,25 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
 | SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
 | Comandos na sessão SSH | Ubuntu | Sysmon for Linux | `whoami`, `passwd` | |
+| Conta Guest habilitada | Windows | Security 4722 | `rule.id: 100200` | **100200** / 12 |
+| Arquivo alterado / excluído | Windows e Ubuntu | FIM (syscheck) | `rule.groups: syscheck` | |
 
 ## Regras personalizadas
 
-> ⚠️ **A preencher:** para cada regra criada, informe o `rule.id` (a partir de 100000), o que detecta, em qual evento se baseia e se disparou. Cole o XML em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/).
+| `rule.id` | Nível | O que detecta | Evento base | MITRE |
+|---|---|---|---|---|
+| **100200** | 12 | Conta **Guest** do Windows habilitada | Security 4722 | T1078 |
+
+XML e explicação em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/). Quando a conta Guest é habilitada, disparam **duas** coisas: o alerta nativo genérico (`60109`, qualquer conta habilitada ou criada) e o **100200**, específico para a Guest.
+
+## FIM (arquivos)
+
+| Atividade | Máquina | Mensagem no Wazuh |
+|---|---|---|
+| Arquivo em `company-data` alterado | Windows e Ubuntu | Integrity checksum changed |
+| Arquivo em `company-data` excluído | Windows e Ubuntu | File deleted |
+
+Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/04-deteccao/`)
 
@@ -41,9 +56,13 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | `09-ssh-sessao-aberta.png` | Evento `new session N of user ...` |
 | `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
 | `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
-| `12-alertas-regras-custom.png` | Alertas gerados pelas **suas regras personalizadas** (`rule.id` 100xxx) |
+| `12-alertas-regras-custom.png` | Alerta da regra **100200** (Guest habilitada), com `rule.id`, nível 12 e descrição |
 | `13-refresh-field-list.png` | *Index patterns → wazuh-archives → Refresh field list* (se foi necessário) |
 | `14-painel-failed-logon.png` | Painel Metric "Failed Windows Logon" com a query visível |
 | `15-painel-account-changes.png` | Painel de linha "Windows account changes over time", dividido por Event ID |
 | `16-painel-ssh-tabela.png` | Tabela "Linux failed SSH authentication activity" com IP de origem |
 | `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
+| `18-fim-windows-alterado.png` | FIM (agente Windows): *Integrity checksum changed* |
+| `19-fim-windows-excluido.png` | FIM (agente Windows): *File deleted* |
+| `20-fim-linux-alterado.png` | FIM (agente Linux): *Integrity checksum changed* |
+| `21-fim-linux-excluido.png` | FIM (agente Linux): *File deleted* |

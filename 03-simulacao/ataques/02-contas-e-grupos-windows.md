@@ -26,6 +26,10 @@
 
 > ⚠️ **Ajuste ao que você executou.** No vídeo de referência a conta Convidado é *habilitada*; no seu lab você pode ter *criado* uma conta de convidado. Edite a tabela com os comandos e nomes **reais** e anote o horário de cada um.
 
+## Teste da regra da conta Guest
+
+Com a regra `100200` carregada: deixe a Guest **desabilitada** (Gerenciamento do computador → Usuários → Guest → Propriedades → "A conta está desativada") e depois **desmarque** essa opção. Isso gera o evento **4722** e o alerta 100200.
+
 ## Falhas de login (evento 4625)
 
 No console da WindowsVM, tente entrar com a **senha errada 3 vezes** (a tela de login do próprio Windows). Isso gera 3 eventos 4625.

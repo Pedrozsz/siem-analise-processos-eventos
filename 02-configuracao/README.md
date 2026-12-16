@@ -66,9 +66,13 @@ O agente Linux lê o syslog; confirme no `ossec.conf` (e anote aqui) que `/var/l
 
 **Como validar:** gere um evento (`whoami`) e, em *Discover*, filtre `agent.name` pela UbuntuLinux e busque `whoami`: o evento deve mostrar o processo executado.
 
-## 3. Regras e decoders customizados
+## 3. Monitoramento de integridade de arquivos (FIM)
 
-> ⚠️ **A preencher com o seu lab:** cole aqui o `local_rules.xml`, explique o que cada regra detecta (SSH, contas, grupos) e salve uma cópia em `regras-customizadas/`.
+Detalhes e comandos em [`fim-syscheck.md`](fim-syscheck.md): pasta `company-data` monitorada em tempo real no Windows e no Linux.
+
+## 4. Regras customizadas
+
+Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules.xml). A regra **`100200`** (nível 12) alerta quando a conta **Guest** do Windows é habilitada (evento 4722). Explicação, depuração e teste em [`regras-customizadas/README.md`](regras-customizadas/README.md).
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/`)
 
@@ -83,3 +87,6 @@ O agente Linux lê o syslog; confirme no `ossec.conf` (e anote aqui) que `/var/l
 | `07-syslog-sysmon.png` | `tail /var/log/syslog` com eventos do Sysmon | UbuntuLinux |
 | `08-discover-sysmon-linux.png` | *Discover* com o evento do `whoami` da UbuntuLinux | navegador |
 | `09-regras-customizadas.png` | Conteúdo do `local_rules.xml` | WazuhServer |
+| `10-fim-config-windows.png` | `<syscheck>` do `ossec.conf` do Windows com a nova pasta | WindowsVM |
+| `11-fim-config-linux.png` | `<syscheck>` do `ossec.conf` do Linux com `/opt/company-data` | UbuntuLinux |
+| `12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` | navegador |
