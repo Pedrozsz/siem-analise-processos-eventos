@@ -1,0 +1,52 @@
+# Regras customizadas
+
+Arquivo: [`local_rules.xml`](local_rules.xml). No servidor fica em `/var/ossec/etc/rules/local_rules.xml` (dashboard: ☰ → **Server management → Rules → Custom rules → local_rules.xml**).
+
+## O que tem no arquivo
+
+| Regra | Origem | Função |
+|---|---|---|
+| `100001` | Exemplo que já vem no Wazuh | SSH com falha vindo do IP `1.1.1.1`. **Não é disparada pelo lab** (o IP do atacante é `192.168.197.130`). |
+| **`100200`** | **Criada no projeto** | Alerta quando a conta **Guest (Convidado)** do Windows é **habilitada** |
+
+## Regra 100200: Guest account habilitada
+
+| Elemento | Valor | Significado |
+|---|---|---|
+| `id` | `100200` | IDs a partir de 100000 são reservados para regras locais |
+| `level` | `12` | Alta importância. A escala vai de 0 a 16; 0 é ignorado e 15 é ataque severo |
+| `if_sid` | `60103` | Só avalia eventos que já casaram com a regra nativa de auditoria de sucesso do Windows |
+| `field win.system.eventID` | `^4722$` | Evento **4722**: conta de usuário habilitada |
+| `field win.eventdata.targetUserName` | `^Guest$` | A conta habilitada é a **Guest** |
+| `mitre` | `T1078` | Técnica *Valid Accounts* (MITRE ATT&CK) |
+| `group` | `windows, windows_account_management, account_enabled, guest_account` | Classificação do alerta |
+
+**Por que existe:** o Wazuh já tem um alerta genérico ("user account enabled or created", regra `60109`) para **qualquer** conta habilitada ou criada. A regra `100200` é **mais específica**: avisa só quando é a conta Guest, que o Windows mantém desabilitada por padrão. Habilitá-la é um sinal de risco.
+
+> 💡 A descrição da regra contém um prefixo (`MYDFIR-Steven`) herdado do vídeo de referência. Para o seu write-up você pode trocar por um nome seu e recarregar as regras.
+
+## Como a regra foi depurada (lição aprendida)
+
+O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobriu:
+
+| Problema | Correção |
+|---|---|
+| No **Discover**, o campo aparece como `data.win.system.eventID`, mas **dentro das regras o nome é `win.system.eventID`** (sem `data.`) | Remover o prefixo `data.` nos campos da regra |
+| A regra não casava com as regras nativas do Windows | Alinhar os **grupos** (`windows`, `windows_security`, `account_changed`, `adduser`) e usar **`if_sid`** para encadear com a regra nativa |
+| Como saber os grupos e o `if_sid` certos | Abrir o alerta nativo que disparou (`60109`/`60110`) em **Rules**, ver o XML e copiar o padrão |
+
+**Conclusão:** IA é bom ponto de partida e ajuda a depurar, mas **a regra precisa ser testada**, senão ela pode simplesmente nunca disparar.
+
+## Como testar
+
+1. Na WindowsVM, deixe a conta Guest **desabilitada** (Gerenciamento do computador → Usuários → Guest → Propriedades → "A conta está desativada").
+2. No dashboard, salve o arquivo e clique em **Reload** (reinicia o manager em segundo plano).
+3. Na WindowsVM, **desmarque** "A conta está desativada" e aplique.
+4. No dashboard (*Discover*, índice de alertas), a descrição **"Windows Guest account was enabled"** deve aparecer. Adicione `rule.description` como coluna e busque por `rule.id: 100200`.
+
+## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/` e `04-deteccao/`)
+
+| Arquivo | O que deve aparecer |
+|---|---|
+| `02-configuracao/12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` |
+| `04-deteccao/12-alertas-regras-custom.png` | Alerta **100200** disparado, com `rule.id`, nível 12 e descrição |
