@@ -1,32 +1,24 @@
 # 03 · Simulação do ataque
 
-Ataque executado **da WindowsVM (192.168.197.130) contra a UbuntuLinux (192.168.197.129)**, para gerar eventos que o Wazuh deve detectar.
+Atividade gerada **da WindowsVM (192.168.197.130)**, contra ela mesma (contas e grupos) e contra a **UbuntuLinux (192.168.197.129)** (SSH), para produzir os eventos que o Wazuh deve registrar.
 
-| Subpasta | Guarde aqui |
+| Arquivo | Conteúdo |
 |---|---|
-| `ataques/` | Descrição de cada ataque: objetivo, ferramenta, comando, horário |
-| `scripts/` | Scripts usados (wordlists pequenas, comandos em lote) |
+| [`ataques/01-forca-bruta-ssh.md`](ataques/01-forca-bruta-ssh.md) | Tentativas de SSH com usuário falso e depois login real |
+| [`ataques/02-contas-e-grupos-windows.md`](ataques/02-contas-e-grupos-windows.md) | Criar/excluir contas e alterar o grupo de administradores |
+| [`ataques/03-atividade-pos-login-linux.md`](ataques/03-atividade-pos-login-linux.md) | Comandos executados após o login SSH |
+| [`scripts/`](scripts/) | Os mesmos comandos em arquivos, para repetir o teste |
 
-## Modelo para cada ataque (copie em `ataques/NN-nome.md`)
-
-```
-## Nome do ataque
-- Objetivo:
-- Origem: WindowsVM 192.168.197.130
-- Alvo: UbuntuLinux 192.168.197.129
-- Ferramenta:
-- Comando executado:
-- Data/hora (para cruzar com os alertas):
-- Resultado esperado no Wazuh:
-```
-
-> ⚠️ **A confirmar com os vídeos de referência:** qual(is) ataque(s) foram usados. O anotar da **hora exata** é essencial para achar os alertas depois.
+**Anote o horário de cada ação.** Sem isso fica difícil achar o evento certo depois.
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/03-simulacao/`)
 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
-| `01-comando-ataque.png` | Terminal da WindowsVM com o comando do ataque, **com o relógio/data visível** | WindowsVM |
-| `02-ataque-em-execucao.png` | Saída durante a execução | WindowsVM |
-| `03-resultado-ataque.png` | Resultado final (sucesso, falha, credencial encontrada) | WindowsVM |
-| `04-log-na-vitima.png` | Evidência na vítima, por exemplo `sudo tail /var/log/auth.log` | UbuntuLinux |
+| `01-reconhecimento-windows.png` | `whoami`, `ipconfig /all`, `net user`, `net localgroup administrators` | WindowsVM |
+| `02-guest-antes-depois.png` | Gerenciamento do computador → Usuários, com o Convidado desabilitado e depois habilitado (ou a conta que você criou) | WindowsVM |
+| `03-criar-usuario-admin.png` | Comandos de criar usuário e adicioná-lo a administradores, e a listagem do grupo mostrando-o | WindowsVM |
+| `04-remover-excluir-usuario.png` | Comandos de remover do grupo e excluir o usuário | WindowsVM |
+| `05-ssh-falhas.png` | PowerShell com `ssh` para o usuário falso, senhas erradas e "No more password attempts" | WindowsVM |
+| `06-ssh-login-ok.png` | Login SSH com o usuário real e `ip a` | WindowsVM |
+| `07-comandos-pos-login.png` | `whoami`, `cat /etc/passwd`, cópia para `/tmp/loot.txt` e `ls -la /tmp` | UbuntuLinux |

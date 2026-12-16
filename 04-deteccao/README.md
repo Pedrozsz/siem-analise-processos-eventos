@@ -1,31 +1,42 @@
 # 04 · Detecção
 
-Como o Wazuh enxergou o ataque.
+Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A explicação de **como buscar e ler** cada evento está em [`alertas/guia-leitura-eventos.md`](alertas/guia-leitura-eventos.md).
 
 | Subpasta | Guarde aqui |
 |---|---|
-| `alertas/` | Alertas exportados (JSON) ou tabela de resumo: horário, `rule.id`, nível, descrição |
-| `dashboards/` | Queries/filtros usados e descrição das visualizações |
+| `alertas/` | Guia de leitura, alertas exportados (JSON) e a tabela de resumo |
+| `dashboards/` | Filtros/queries usados e descrição das visualizações |
 
-## Onde olhar
+## Resumo da detecção (preencha com o seu lab)
 
-- **Dashboard:** *Threat Hunting → Events* (ou *Security events*), filtrando pelo agente da UbuntuLinux e pelo intervalo de tempo do ataque.
-- **No servidor:** `sudo tail -f /var/ossec/logs/alerts/alerts.json`
+| Atividade | Máquina | Evento / log | Campo para buscar | `rule.id` / nível no Wazuh |
+|---|---|---|---|---|
+| Conta criada | Windows | Security 4720 | `data.win.system.eventID: 4720` | |
+| Conta excluída | Windows | Security 4726 | `data.win.system.eventID: 4726` | |
+| Adicionada ao grupo Administradores | Windows | Security 4732 | `data.win.system.eventID: 4732` | |
+| Login bem-sucedido (console / RDP) | Windows | Security 4624 | `data.win.system.eventID: 4624` | |
+| SSH com usuário inexistente | Ubuntu | `sshd` | `invalid user` | |
+| SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
+| SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
+| Comandos na sessão SSH | Ubuntu | Sysmon for Linux | `whoami`, `passwd` | |
 
-## Tabela de resumo (preencha)
+## Regras personalizadas
 
-| Horário | Agente | `rule.id` | Nível | Descrição | MITRE ATT&CK |
-|---|---|---|---|---|---|
-| | ubuntu-vitima | | | | |
-
-Para cada alerta importante, explique: **o que aconteceu, por que o Wazuh alertou, e qual o impacto**.
+> ⚠️ **A preencher:** para cada regra criada, informe o `rule.id` (a partir de 100000), o que detecta, em qual evento se baseia e se disparou. Cole o XML em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/).
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/04-deteccao/`)
 
 | Arquivo | O que deve aparecer |
 |---|---|
-| `01-visao-geral.png` | Dashboard com o pico de eventos no horário do ataque |
-| `02-lista-alertas.png` | Tabela de eventos filtrada pelo agente da vítima |
-| `03-detalhe-alerta.png` | Alerta aberto mostrando `rule.id`, `rule.description`, `agent.name`, IP de origem (`192.168.197.130`) |
-| `04-mitre.png` | Aba/seção MITRE ATT&CK com as técnicas associadas (se disponível) |
-| `05-alerts-json.png` | Terminal do servidor mostrando o alerta em `alerts.json` |
+| `01-discover-filtro-windows.png` | *Discover* com `wazuh-archives-*`, filtro pela WindowsVM e período do teste |
+| `02-evento-4726.png` | Evento 4726 aberto, com `data.win.system.message` (conta excluída) |
+| `03-evento-4720.png` | Evento 4720 (conta criada), com Primary Group e UAC |
+| `04-evento-4732.png` | Evento 4732 (adicionado a Administrators), com o SID do membro |
+| `05-evento-4624.png` | Evento 4624, com tipo de logon visível |
+| `06-ssh-invalid-user.png` | Evento SSH "invalid user" com IP de origem `192.168.197.130` |
+| `07-ssh-failed-password.png` | Evento `Failed password for invalid user` |
+| `08-ssh-accepted-password.png` | Evento `Accepted password` do usuário real |
+| `09-ssh-sessao-aberta.png` | Evento `new session N of user ...` |
+| `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
+| `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
+| `12-alertas-regras-custom.png` | Alertas gerados pelas **suas regras personalizadas** (`rule.id` 100xxx) |
