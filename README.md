@@ -1,22 +1,41 @@
-# siem-analise-processos-eventos
+# SIEM: análise de processos e eventos com Wazuh
 
-Projeto simples de laboratório: instalar o Wazuh (SIEM), conectar agentes, simular ataques e documentar as detecções.
+Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e alerta sobre eventos gerados por um ataque em um ambiente controlado. Este repositório é o **write-up** do projeto: documenta o ambiente, as configurações, o ataque simulado, as detecções e as evidências.
 
-## Estrutura
+> ⚠️ Uso exclusivamente educacional, em máquinas virtuais próprias e isoladas.
 
-| Pasta | Conteúdo |
-|---|---|
-| `01-ambiente/` | Topologia do lab (diagrama) e passos de instalação do manager/dashboard |
-| `02-configuracao/` | Config dos agentes, regras e decoders customizados |
-| `03-simulacao/` | Ataques simulados (brute force SSH, FIM, malware de teste) e scripts |
-| `04-deteccao/` | Alertas gerados, rule IDs, dashboards/queries |
-| `05-evidencias/` | Screenshots e logs brutos (`alerts.json`, `ossec.log`) |
-| `06-resposta/` | Active Response e ações de mitigação |
-| `07-relatorio/` | Write-up final (resumo, timeline, MITRE ATT&CK, conclusões) |
+## Ambiente (3 VMs)
 
-## Fluxo sugerido
-1. Montar o ambiente (manager + 1-2 agentes)
-2. Configurar monitoramento (FIM, logs, SCA)
-3. Simular ataques
-4. Coletar alertas e evidências
-5. Escrever o relatório em `07-relatorio/`
+| VM | IP | Papel |
+|---|---|---|
+| **WindowsVM** | `192.168.197.130` | **Atacante** |
+| **UbuntuLinux** | `192.168.197.129` | **Vítima** (agente Wazuh instalado) |
+| **WazuhServer** | `192.168.197.128` | **Manager + Indexer + Dashboard** (acesso administrativo por SSH) |
+
+```
+ [WindowsVM]  ──── ataque ────►  [UbuntuLinux]  ──── eventos/logs ────►  [WazuhServer]
+ .130 (atacante)                  .129 (vítima)      agente → porta 1514     .128 (manager+indexer+dashboard)
+```
+
+## Estrutura do repositório
+
+| Pasta | Conteúdo | Prints necessários |
+|---|---|---|
+| [`01-ambiente/`](01-ambiente/) | Topologia do lab e instalação do Wazuh e do agente | ✅ ver pasta |
+| [`02-configuracao/`](02-configuracao/) | Configuração do agente, regras e decoders | ✅ ver pasta |
+| [`03-simulacao/`](03-simulacao/) | Ataque executado a partir da WindowsVM | ✅ ver pasta |
+| [`04-deteccao/`](04-deteccao/) | Alertas gerados e análise no dashboard | ✅ ver pasta |
+| [`05-evidencias/`](05-evidencias/) | **Onde ficam todas as imagens e logs de prova** | |
+| [`06-resposta/`](06-resposta/) | Active Response e mitigação | ✅ ver pasta |
+| [`07-relatorio/`](07-relatorio/) | Relatório final | |
+
+## Onde colocar as imagens de prova
+
+**Todas as imagens ficam em [`05-evidencias/screenshots/`](05-evidencias/screenshots/)**, numa subpasta por fase (`01-ambiente`, `02-configuracao`, …). Cada README de fase tem uma tabela "📸 Prints necessários" com o **nome exato do arquivo** e **o que deve aparecer**. Leia [`05-evidencias/README.md`](05-evidencias/README.md) para as regras de nomenclatura.
+
+## Status
+
+- [x] Estrutura do repositório e guia de evidências
+- [ ] Conteúdo técnico específico (cenário de ataque, regras, comandos) a confirmar com base nos vídeos de referência
+- [ ] Prints e logs de prova
+- [ ] Relatório final
