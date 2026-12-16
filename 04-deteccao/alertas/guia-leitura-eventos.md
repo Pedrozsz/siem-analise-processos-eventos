@@ -7,6 +7,7 @@ Como encontrar e interpretar, no dashboard, cada evento gerado em `03-simulacao/
 2. Selecione o índice **`wazuh-archives-*`** (arquivamento). Alertas mostram só o que dispara regra; o *archives* mostra **todos** os eventos.
 3. Ajuste o período (por exemplo, últimos 15 min ou 24 h) e filtre `agent.name` pela VM desejada.
 4. Prefira buscar por **campo**. Exemplo: `data.win.system.eventID: 4720`. Nomes de campo diferenciam maiúsculas de minúsculas (`eventID`, não `eventid`).
+5. **Atenção ao escrever regras:** no Discover o campo é `data.win.system.eventID`, mas **dentro do XML da regra** é `win.system.eventID` (sem `data.`).
 
 ## Eventos do Windows (log Security)
 
@@ -18,6 +19,7 @@ Como encontrar e interpretar, no dashboard, cada evento gerado em `03-simulacao/
 | **4624** | Logon bem-sucedido | Tipo de logon, conta, estação de trabalho, processo e pacote de autenticação. |
 | **4625** | Falha de logon | Conta usada, tipo de logon e motivo da falha. Várias seguidas indicam tentativa de adivinhar senha. |
 | **4733** | Membro removido de grupo local | Igual ao 4732, mas na remoção. |
+| **4722** | Conta de usuário habilitada | Conta-alvo (`targetUserName`). Base da regra `100200` quando é a Guest. |
 
 ### Como interpretar os campos importantes
 

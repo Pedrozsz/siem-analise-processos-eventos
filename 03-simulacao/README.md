@@ -7,6 +7,7 @@ Atividade gerada **da WindowsVM (192.168.197.130)**, contra ela mesma (contas e 
 | [`ataques/01-forca-bruta-ssh.md`](ataques/01-forca-bruta-ssh.md) | Tentativas de SSH com usuário falso e depois login real |
 | [`ataques/02-contas-e-grupos-windows.md`](ataques/02-contas-e-grupos-windows.md) | Criar/excluir contas e alterar o grupo de administradores |
 | [`ataques/03-atividade-pos-login-linux.md`](ataques/03-atividade-pos-login-linux.md) | Comandos executados após o login SSH |
+| [`ataques/04-fim-arquivos.md`](ataques/04-fim-arquivos.md) | Alterar e excluir arquivos em pasta monitorada (Windows e Linux) |
 | [`scripts/`](scripts/) | Os mesmos comandos em arquivos, para repetir o teste |
 
 **Anote o horário de cada ação.** Sem isso fica difícil achar o evento certo depois.
