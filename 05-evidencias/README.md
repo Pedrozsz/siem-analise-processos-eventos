@@ -41,7 +41,7 @@
 
 - [ ] 01-ambiente: 9 prints
 - [ ] 02-configuracao: 9 prints
-- [ ] 03-simulacao: 7 prints
-- [ ] 04-deteccao: 12 prints
+- [ ] 03-simulacao: 8 prints
+- [ ] 04-deteccao: 17 prints
 - [ ] 06-resposta: 4 prints (se aplicável)
 - [ ] logs: `alerts-*.json`, `ossec-manager.log`, `auth-ubuntu.log`
