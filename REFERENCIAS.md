@@ -1,0 +1,14 @@
+# Referências
+
+## Vídeos usados como base
+
+| # | Link | O que cobre | Usado em |
+|---|---|---|---|
+| 1 | https://youtu.be/fKWrY-Wbq2A | Criação das VMs (Windows 10 Pro e Ubuntu Server 24.04 com OpenSSH, 4 GB de RAM, NAT), instalação do agente Wazuh no Windows (MSI) e no Linux (DEB), exploração dos eventos em *Discover* e instalação do **Sysmon** no Windows e no Linux, enviando os logs ao Wazuh | `01-ambiente`, `02-configuracao` |
+| 2 a 6 | _a preencher_ | _aguardando transcrições_ | |
+
+## Documentação
+- Wazuh: https://documentation.wazuh.com
+- Sysmon (Microsoft Learn): https://learn.microsoft.com/sysinternals/downloads/sysmon
+- Sysmon for Linux: https://github.com/Sysinternals/SysmonForLinux
+- Configuração modular do Sysmon (Olaf Hartong): https://github.com/olafhartong/sysmon-modular

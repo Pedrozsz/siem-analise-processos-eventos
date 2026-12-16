@@ -39,8 +39,8 @@
 
 ## Checklist de provas
 
-- [ ] 01-ambiente: 6 prints
-- [ ] 02-configuracao: 3 prints
+- [ ] 01-ambiente: 9 prints
+- [ ] 02-configuracao: 9 prints
 - [ ] 03-simulacao: 4 prints
 - [ ] 04-deteccao: 5 prints
 - [ ] 06-resposta: 4 prints (se aplicável)
