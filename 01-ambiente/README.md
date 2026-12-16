@@ -8,9 +8,7 @@
 | UbuntuLinux | `ubuntu-vitima` | 192.168.197.129 | Vítima | **Sim** |
 | WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
-\* Se você também instalou agente na WindowsVM, ajuste esta tabela.
-
-Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24` (indicar no print: NAT ou host-only do VMware/VirtualBox).
+Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
 
 ### Portas usadas
 
@@ -55,8 +53,6 @@ sudo systemctl status wazuh-agent
 ### 3. Verificação
 
 No WazuhServer: `sudo /var/ossec/bin/agent_control -l` deve listar o agente como **Active**.
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/01-ambiente/`)
 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
