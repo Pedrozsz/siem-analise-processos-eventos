@@ -8,8 +8,8 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 
 | VM | IP | Papel |
 |---|---|---|
-| **WindowsVM** | `192.168.197.130` | **Atacante** |
-| **UbuntuLinux** | `192.168.197.129` | **Vítima** (agente Wazuh instalado) |
+| **WindowsVM** | `192.168.197.130` | **Atacante** (agente Wazuh + Sysmon) |
+| **UbuntuLinux** | `192.168.197.129` | **Vítima** (agente Wazuh + Sysmon for Linux) |
 | **WazuhServer** | `192.168.197.128` | **Manager + Indexer + Dashboard** (acesso administrativo por SSH) |
 
 ```
@@ -28,6 +28,7 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 | [`05-evidencias/`](05-evidencias/) | **Onde ficam todas as imagens e logs de prova** | |
 | [`06-resposta/`](06-resposta/) | Active Response e mitigação | ✅ ver pasta |
 | [`07-relatorio/`](07-relatorio/) | Relatório final | |
+| [`REFERENCIAS.md`](REFERENCIAS.md) | Vídeos usados como base e o que cada um cobre | |
 
 ## Onde colocar as imagens de prova
 
@@ -36,6 +37,12 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 ## Status
 
 - [x] Estrutura do repositório e guia de evidências
-- [ ] Conteúdo técnico específico (cenário de ataque, regras, comandos) a confirmar com base nos vídeos de referência
+- [x] Vídeo 1 incorporado (agentes Windows/Linux e Sysmon)
+- [x] Vídeo 2 incorporado (atividade em contas/SSH e leitura dos eventos)
+- [x] Vídeo 3 incorporado (dashboard de 3 painéis)
+- [x] Vídeo 4 incorporado (FIM e regra personalizada 100200)
+- [ ] Vídeos 5 e 6 (aguardando transcrições)
+- [x] `local_rules.xml` do lab (regra 100200)
+- [ ] Alertas/`rule.id` reais das demais detecções
 - [ ] Prints e logs de prova
 - [ ] Relatório final

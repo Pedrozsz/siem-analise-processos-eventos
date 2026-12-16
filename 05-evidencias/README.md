@@ -39,9 +39,9 @@
 
 ## Checklist de provas
 
-- [ ] 01-ambiente: 6 prints
-- [ ] 02-configuracao: 3 prints
-- [ ] 03-simulacao: 4 prints
-- [ ] 04-deteccao: 5 prints
+- [ ] 01-ambiente: 9 prints
+- [ ] 02-configuracao: 12 prints
+- [ ] 03-simulacao: 8 prints
+- [ ] 04-deteccao: 21 prints
 - [ ] 06-resposta: 4 prints (se aplicável)
 - [ ] logs: `alerts-*.json`, `ossec-manager.log`, `auth-ubuntu.log`
