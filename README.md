@@ -34,16 +34,3 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 
 **Todas as imagens ficam em [`05-evidencias/screenshots/`](05-evidencias/screenshots/)**, numa subpasta por fase (`01-ambiente`, `02-configuracao`, …). Cada README de fase tem uma tabela "📸 Prints necessários" com o **nome exato do arquivo** e **o que deve aparecer**. Leia [`05-evidencias/README.md`](05-evidencias/README.md) para as regras de nomenclatura.
 
-## Status
-
-- [x] Estrutura do repositório e guia de evidências
-- [x] Vídeo 1 incorporado (agentes Windows/Linux e Sysmon)
-- [x] Vídeo 2 incorporado (atividade em contas/SSH e leitura dos eventos)
-- [x] Vídeo 3 incorporado (dashboard de 3 painéis)
-- [x] Vídeo 4 incorporado (FIM e regra personalizada 100200)
-- [x] Vídeo 5 incorporado (regra 100101 e Active Response)
-- [ ] Vídeo 6 (aguardando transcrição)
-- [x] `local_rules.xml` do lab (regra 100200)
-- [ ] Alertas/`rule.id` reais das demais detecções
-- [ ] Prints e logs de prova
-- [ ] Relatório final
