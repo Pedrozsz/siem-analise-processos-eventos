@@ -5,7 +5,7 @@
 | VM | Hostname sugerido | IP | Papel | Agente Wazuh |
 |---|---|---|---|---|
 | WindowsVM | `windows-atacante` | 192.168.197.130 | Atacante | **Sim** |
-| UbuntuLinux | `ubuntu-vitima` | 192.168.197.129 | Vítima | **Sim** |
+| UbuntuLinux | `Pedro-Linux` | 192.168.197.129 | Vítima | **Sim** |
 | WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
 Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
@@ -16,6 +16,16 @@ Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
    agente│                    agente│
          └──── eventos (1514) ──────┴──────► [WazuhServer .128]
 ```
+
+### Endereços IP confirmados
+
+UbuntuLinux (`192.168.197.129`):
+
+![IP da UbuntuLinux](../05-evidencias/screenshots/01-ambiente/02a-ip-ubuntu.png)
+
+WindowsVM (`192.168.197.130`):
+
+![IP da WindowsVM](../05-evidencias/screenshots/01-ambiente/02b-ip-windows.png)
 
 ### Portas usadas
 
@@ -70,14 +80,17 @@ Opcional no Windows: habilitar a Área de Trabalho Remota (RDP) para trabalhar n
 - Dashboard → **Agents**: os dois agentes devem estar **Active** (pode levar de 30 s a 1 min e exigir atualizar a página).
 - No servidor: `sudo /var/ossec/bin/agent_control -l`
 
+Resultado: os dois agentes **Active**, nenhum desconectado.
+
+![Agentes ativos](../05-evidencias/screenshots/01-ambiente/08-agentes-active.png)
+
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
 | `01-topologia.png` | Diagrama com as 3 VMs, IPs e papéis | — |
-| `02-ips-das-vms.png` | `ip a` (Linux) e `ipconfig` (Windows) mostrando os IPs `.129` e `.130`; `.128` no servidor | todas |
+| `02c-ip-wazuh-server.png` | `ip a` no WazuhServer mostrando `192.168.197.128` | WazuhServer |
 | `03-instalacao-wazuh-ok.png` | Fim da instalação com sucesso (**borre a senha**) | WazuhServer |
 | `04-dashboard-login.png` | Login em `https://192.168.197.128` | navegador |
 | `05-deploy-agent-windows.png` | Tela *Deploy new agent* preenchida para Windows | navegador |
 | `06-instalacao-agente-windows.png` | PowerShell (admin) com a instalação e o serviço iniciado | WindowsVM |
 | `07-instalacao-agente-linux.png` | Terminal SSH com a instalação do agente DEB | UbuntuLinux |
-| `08-agentes-active.png` | Dashboard → Agents com **Windows e Ubuntu Active** | navegador |
 | `09-agent-control.png` | Saída de `agent_control -l` | WazuhServer |
