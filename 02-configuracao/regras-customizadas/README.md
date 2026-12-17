@@ -10,6 +10,10 @@ Arquivo: [`local_rules.xml`](local_rules.xml). No servidor fica em `/var/ossec/e
 | **`100200`** | **Criada no projeto** | Alerta quando a conta **Guest (Convidado)** do Windows é **habilitada** |
 | **`100101`** | **Criada no projeto** | **3 falhas de login SSH** do mesmo IP em 120 s (força bruta) |
 
+Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e nível:
+
+![Regras customizadas no dashboard](../../05-evidencias/screenshots/02-configuracao/12-regras-customizadas-dashboard.png)
+
 ## Regra 100200: Guest account habilitada
 
 | Elemento | Valor | Significado |
@@ -64,6 +68,5 @@ O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobr
 
 | Arquivo | O que deve aparecer |
 |---|---|
-| `02-configuracao/12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` |
 | `04-deteccao/12-alertas-regras-custom.png` | Alerta **100200** disparado, com `rule.id`, nível 12 e descrição |
 | `04-deteccao/22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures...*), nível 10 |
