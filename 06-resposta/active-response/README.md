@@ -44,6 +44,10 @@ Descer até o bloco `<active-response>` (depois do FIM). Os comandos já definid
 | `location` = `local` | Executa **no agente que gerou o alerta**, ou seja, a UbuntuLinux |
 | `rules_id` = `100101` | Só dispara quando **esta regra** é acionada |
 
+Bloco configurado no `ossec.conf` do servidor:
+
+![Bloco active-response](../../05-evidencias/screenshots/06-resposta/01-ossec-conf-active-response.png)
+
 > 💡 Sem `<timeout>`, o bloqueio **fica até ser removido manualmente** (passo 5). Para desbloquear sozinho depois de um tempo, acrescente, por exemplo, `<timeout>600</timeout>` (segundos).
 
 Salvar e reiniciar o manager:
@@ -95,7 +99,6 @@ O ping da WindowsVM volta a responder.
 
 | Arquivo | O que deve aparecer | Onde |
 |---|---|---|
-| `01-ossec-conf-active-response.png` | Bloco `<active-response>` descomentado, com `disabled no`, `firewall-drop`, `local` e `100101` | WazuhServer |
 | `02-agent-control-L.png` | `agent_control -L` listando `firewall-drop` | WazuhServer |
 | `03-ping-continuo.png` | Ping respondendo, e depois *Request timed out* | WindowsVM |
 | `04-ssh-tres-falhas.png` | PowerShell com as 3 tentativas e *Permission denied* | WindowsVM |

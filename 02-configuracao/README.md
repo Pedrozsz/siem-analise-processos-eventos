@@ -74,6 +74,10 @@ Detalhes e comandos em [`fim-syscheck.md`](fim-syscheck.md): pasta `company-data
 
 Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules.xml). Duas regras próprias: **`100200`** (nível 12), conta **Guest** do Windows habilitada (evento 4722); e **`100101`** (nível 10), **3 falhas de login SSH em 120 s** do mesmo IP, que aciona o Active Response. Explicação, depuração e teste em [`regras-customizadas/README.md`](regras-customizadas/README.md).
 
+Regras carregadas no dashboard (*Server management → Rules*):
+
+![Regras customizadas no dashboard](../05-evidencias/screenshots/02-configuracao/12-regras-customizadas-dashboard.png)
+
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/`)
 
 | Arquivo | O que deve aparecer | VM |
@@ -89,5 +93,3 @@ Arquivo: [`regras-customizadas/local_rules.xml`](regras-customizadas/local_rules
 | `09-regras-customizadas.png` | Conteúdo do `local_rules.xml` | WazuhServer |
 | `10-fim-config-windows.png` | `<syscheck>` do `ossec.conf` do Windows com a nova pasta | WindowsVM |
 | `11-fim-config-linux.png` | `<syscheck>` do `ossec.conf` do Linux com `/opt/company-data` | UbuntuLinux |
-| `12-regra-100200-dashboard.png` | *Custom rules → local_rules.xml* com a regra `100200` | navegador |
-| `13-regra-100101-dashboard.png` | O mesmo arquivo com a regra `100101` | navegador |
