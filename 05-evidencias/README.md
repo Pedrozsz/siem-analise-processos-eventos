@@ -34,7 +34,7 @@
 ## Como referenciar no relatório
 
 ```markdown
-![Agente ativo](../05-evidencias/screenshots/01-ambiente/05-agente-active.png)
+![Agente ativo](../05-evidencias/screenshots/01-ambiente/08-agentes-active.png)
 ```
 
 ## Checklist de provas
