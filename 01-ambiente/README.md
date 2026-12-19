@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | WindowsVM | `Pedro-Windows` (agente) | 192.168.197.130 | Atacante | **Sim** |
 | UbuntuLinux | `Pedro-Linux` (agente `UbuntuUser`) | 192.168.197.129 | Vítima | **Sim** |
-| WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
+| WazuhServer | `pedroPC` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
 Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
 
@@ -26,6 +26,10 @@ UbuntuLinux (`192.168.197.129`):
 WindowsVM (`192.168.197.130`):
 
 ![IP da WindowsVM](../05-evidencias/screenshots/01-ambiente/02b-ip-windows.png)
+
+WazuhServer (`192.168.197.128`, hostname `pedroPC`):
+
+![IP do WazuhServer](../05-evidencias/screenshots/01-ambiente/02c-ip-wazuh-server.png)
 
 ## Instalação
 
@@ -73,7 +77,6 @@ Resultado: os dois agentes **Active**, nenhum desconectado.
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
 | `01-topologia.png` | Diagrama com as 3 VMs, IPs e papéis | — |
-| `02c-ip-wazuh-server.png` | `ip a` no WazuhServer mostrando `192.168.197.128` | WazuhServer |
 | `03-instalacao-wazuh-ok.png` | Fim da instalação com sucesso (**borre a senha**) | WazuhServer |
 | `04-dashboard-login.png` | Login em `https://192.168.197.128` | navegador |
 | `05-deploy-agent-windows.png` | Tela *Deploy new agent* preenchida para Windows | navegador |
