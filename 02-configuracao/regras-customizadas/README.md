@@ -22,7 +22,7 @@ Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e
 | `level` | `12` | Alta importância. A escala vai de 0 a 16; 0 é ignorado e 15 é ataque severo |
 | `if_sid` | `60103` | Só avalia eventos que já casaram com a regra nativa de auditoria de sucesso do Windows |
 | `field win.system.eventID` | `^4722$` | Evento **4722**: conta de usuário habilitada |
-| `field win.eventdata.targetUserName` | `^Guest$` | A conta habilitada é a **Guest** |
+| `field win.eventdata.targetUserName` (`pcre2`) | `(?i)^(guest\|convidado)$` | A conta habilitada é a **Guest** (Windows em inglês) ou **Convidado** (português), sem diferenciar maiúsculas |
 | `mitre` | `T1078` | Técnica *Valid Accounts* (MITRE ATT&CK) |
 | `group` | `windows, windows_account_management, account_enabled, guest_account` | Classificação do alerta |
 
@@ -59,17 +59,27 @@ O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobr
 | A regra não casava com as regras nativas do Windows | Alinhar os **grupos** (`windows`, `windows_security`, `account_changed`, `adduser`) e usar **`if_sid`** para encadear com a regra nativa |
 | Como saber os grupos e o `if_sid` certos | Abrir o alerta nativo que disparou (`60109`/`60110`) em **Rules**, ver o XML e copiar o padrão |
 
+**Problema de idioma (descoberto no teste):** a primeira versão usava `^Guest$` e **nunca disparou**, porque o Windows do lab está em **português** e a conta se chama **`Convidado`**. O evento 4722 existia (só a regra nativa `60109` alertava), mas o campo não casava. A correção foi aceitar os dois nomes com `type="pcre2"` e `(?i)^(guest|convidado)$`.
+
 **Conclusão:** IA é bom ponto de partida e ajuda a depurar, mas **a regra precisa ser testada**, senão ela pode simplesmente nunca disparar.
 
 ## Como testar
 
-1. Na WindowsVM, deixe a conta Guest **desabilitada** (Gerenciamento do computador → Usuários → Guest → Propriedades → "A conta está desativada").
-2. No dashboard, salve o arquivo e clique em **Reload** (reinicia o manager em segundo plano).
-3. Na WindowsVM, **desmarque** "A conta está desativada" e aplique.
-4. No dashboard (*Discover*, índice de alertas), a descrição **"Windows Guest account was enabled"** deve aparecer. Adicione `rule.description` como coluna e busque por `rule.id: 100200`.
+1. Na WindowsVM (PowerShell ou CMD como administrador), desabilite e habilite a conta:
+   ```
+   net user convidado /active:no
+   net user convidado /active:yes
+   ```
+   (em Windows em inglês, `guest`). O segundo comando gera o evento **4722**.
+2. No dashboard, se editou a regra, salve o `local_rules.xml` e clique em **Reload**. Regras novas **não valem para eventos antigos**: gere o evento depois do reload.
+3. No *Discover*, busque `rule.id: 100200` e adicione as colunas `rule.id` e `data.win.eventdata.targetUserName`.
 
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/` e `04-deteccao/`)
+### Resultado no lab (19/12/2026)
 
-| Arquivo | O que deve aparecer |
-|---|---|
-| `04-deteccao/12-alertas-regras-custom.png` | Alerta **100200** disparado, com `rule.id`, nível 12 e descrição |
+Comandos executados na WindowsVM:
+
+![Comandos de teste](../../05-evidencias/screenshots/03-simulacao/09-teste-regra-100200.png)
+
+Alerta da regra **100200** às 18:04:16, com a conta-alvo `Convidado`:
+
+![Alerta 100200](../../05-evidencias/screenshots/04-deteccao/12-alertas-regras-custom.png)

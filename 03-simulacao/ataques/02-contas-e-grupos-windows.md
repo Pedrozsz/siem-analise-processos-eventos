@@ -21,6 +21,17 @@
 
 Ao excluir a conta, o Windows também a retirou dos grupos, e por isso aparecem eventos 4733 (membro removido de grupo) logo antes do 4726, sem um comando separado de remoção.
 
+## Teste da regra 100200 (conta Convidado)
+
+Para gerar um evento 4722 novo depois de ajustar a regra, desabilite e habilite a conta (PowerShell ou CMD como administrador), em **19/12/2026 às 18:04**:
+
+```
+net user convidado /active:no
+net user convidado /active:yes
+```
+
+![Teste da regra 100200](../../05-evidencias/screenshots/03-simulacao/09-teste-regra-100200.png)
+
 ## Falhas de login (evento 4625)
 
 No console da WindowsVM, tentar entrar com a **senha errada 3 vezes**. Gera 3 eventos 4625 (por volta de 22:18).
