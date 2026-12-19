@@ -41,7 +41,7 @@ Ao final, o instalador mostra o usuário `admin` e a senha gerada. **Não commit
 
 ### 2. VMs de endpoint
 
-| VM | SO | Recursos (referência do vídeo 1) |
+| VM | SO | Recursos |
 |---|---|---|
 | UbuntuLinux | Ubuntu Server 24.04, com **OpenSSH** instalado | 2 CPUs, 4 GB RAM, 50 GB disco, rede NAT |
 | WindowsVM | Windows 10 Pro | 2 CPUs, 4 GB RAM, 60 GB disco, rede NAT |
