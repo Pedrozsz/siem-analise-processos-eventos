@@ -36,7 +36,7 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 
 ![Eventos de contas e grupos](../05-evidencias/screenshots/04-deteccao/02-tabela-eventos-contas-grupos.png)
 
-> Nesta tabela o evento 4722 da conta **Guest** aparece pela regra nativa `60109`. A regra personalizada **100200** (Guest habilitada) deve ser conferida buscando `rule.id: 100200` no mesmo período.
+> Nesta tabela o evento 4722 aparece pela regra nativa `60109`. A regra personalizada **100200** (Guest/Convidado habilitada) é mostrada mais abaixo.
 
 ## Regras personalizadas
 
@@ -46,6 +46,12 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | **100101** | 10 | **3 falhas de SSH** do mesmo IP em 120 s (força bruta) | sshd (regra 5760) | T1110 |
 
 XML e explicação em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/). Quando a conta Guest é habilitada, disparam **duas** coisas: o alerta nativo genérico (`60109`, qualquer conta habilitada ou criada) e o **100200**, específico para a Guest.
+
+### Evidência: regra 100200 disparando (19/12/2026)
+
+A regra **100200** (Guest habilitada) gerou alerta às **18:04:16**, com `data.win.eventdata.targetUserName` igual a `Convidado`. Ela só disparou depois de ser corrigida para aceitar o nome em português (ver [`regras-customizadas/`](../02-configuracao/regras-customizadas/)).
+
+![Alerta da regra 100200](../05-evidencias/screenshots/04-deteccao/12-alertas-regras-custom.png)
 
 ### Evidência: regra 100101 disparando (16/12/2026)
 
@@ -81,7 +87,6 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**, ou n
 | `09-ssh-sessao-aberta.png` | Evento `new session N of user ...` |
 | `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
 | `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
-| `12-alertas-regras-custom.png` | Alerta da regra **100200** (Guest habilitada), com `rule.id`, nível 12 e descrição |
 | `13-refresh-field-list.png` | *Index patterns → wazuh-archives → Refresh field list* (se foi necessário) |
 | `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
 | `20-fim-linux-alterado.png` *(opcional)* | FIM (agente Linux): *Integrity checksum changed* |
