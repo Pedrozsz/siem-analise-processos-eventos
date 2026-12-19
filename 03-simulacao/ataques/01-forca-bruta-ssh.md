@@ -25,6 +25,10 @@ Realizada em **19/12/2026, por volta das 17:19**, com o usuário inexistente `fa
 
 ![SSH com falhas](../../05-evidencias/screenshots/03-simulacao/05-ssh-falhas.png)
 
+Login **bem-sucedido** com o usuário real `ubuntuuser` (19/12/2026). O banner mostra o sistema (Ubuntu 26.04.1 LTS) e `Last login ... from 192.168.197.130`, a WindowsVM:
+
+![SSH com sucesso](../../05-evidencias/screenshots/03-simulacao/06-ssh-login-ok.png)
+
 ## Teste da regra de força bruta (100101) e do Active Response
 
 Para disparar a regra `100101`, são necessárias **3 falhas de login SSH em até 120 s** a partir do mesmo IP. Pode ser com o usuário real, errando a senha 3 vezes:

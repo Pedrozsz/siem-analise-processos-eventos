@@ -17,6 +17,5 @@ Atividade gerada **da WindowsVM (192.168.197.130)**, contra ela mesma (contas e 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
 | `01-reconhecimento-windows.png` | `whoami`, `ipconfig /all`, `net user`, `net localgroup administrators` | WindowsVM |
-| `06-ssh-login-ok.png` | Login SSH com o usuário real e `ip a` | WindowsVM |
 | `08-falhas-login-windows.png` | Tela de login do Windows com a senha errada (3 tentativas) | WindowsVM |
 | `07-comandos-pos-login.png` | `whoami`, `cat /etc/passwd`, cópia para `/tmp/loot.txt` e `ls -la /tmp` | UbuntuLinux |
