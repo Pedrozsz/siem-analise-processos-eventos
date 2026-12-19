@@ -73,9 +73,6 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
 | `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
 | `12-alertas-regras-custom.png` | Alerta da regra **100200** (Guest habilitada), com `rule.id`, nível 12 e descrição |
 | `13-refresh-field-list.png` | *Index patterns → wazuh-archives → Refresh field list* (se foi necessário) |
-| `14-painel-failed-logon.png` | Painel Metric "Failed Windows Logon" com a query visível |
-| `15-painel-account-changes.png` | Painel de linha "Windows account changes over time", dividido por Event ID |
-| `16-painel-ssh-tabela.png` | Tabela "Linux failed SSH authentication activity" com IP de origem |
 | `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
 | `18-fim-windows-alterado.png` | FIM (agente Windows): *Integrity checksum changed* |
 | `19-fim-windows-excluido.png` | FIM (agente Windows): *File deleted* |
