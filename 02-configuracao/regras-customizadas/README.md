@@ -45,6 +45,10 @@ Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e
 
 > A regra foi rascunhada com ajuda de IA (pedido: "regra para ≥ 3 falhas de login SSH") e testada no lab.
 
+**Disparo no lab (16/12/2026):** a regra gerou alerta às 17:06:27 e 17:17:34, logo depois das falhas individuais.
+
+![Alerta da regra 100101](../../05-evidencias/screenshots/04-deteccao/22-alerta-100101.png)
+
 ## Como a regra 100200 foi depurada (lição aprendida)
 
 O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobriu:
@@ -69,4 +73,3 @@ O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobr
 | Arquivo | O que deve aparecer |
 |---|---|
 | `04-deteccao/12-alertas-regras-custom.png` | Alerta **100200** disparado, com `rule.id`, nível 12 e descrição |
-| `04-deteccao/22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures...*), nível 10 |
