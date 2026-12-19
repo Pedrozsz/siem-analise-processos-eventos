@@ -17,8 +17,8 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | Login bem-sucedido (console / RDP) | Windows | Security 4624 | `data.win.system.eventID: 4624` | 60106 |
 | Falha de login | Windows | Security 4625 | `data.win.system.eventID: 4625` | 60122 |
 | Membro removido de grupo | Windows | Security 4733 | `data.win.system.eventID: 4733` | 60154 e 60170 |
-| SSH com usuário inexistente | Ubuntu | `sshd` | `invalid user` | |
-| SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
+| SSH com usuário inexistente | Ubuntu | `sshd` | `invalid user` | 5710 |
+| SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | 5710 (usuário inexistente), 5760 (falha de autenticação) |
 | SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
 | Comandos na sessão SSH | Ubuntu | Sysmon for Linux | `whoami`, `passwd` | |
 | 3 falhas de SSH em 120 s (força bruta) | Ubuntu | `sshd` | `rule.id: 100101` | **100101** / 10 |
@@ -37,6 +37,10 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 ![Eventos de contas e grupos](../05-evidencias/screenshots/04-deteccao/02-tabela-eventos-contas-grupos.png)
 
 > Nesta tabela o evento 4722 aparece pela regra nativa `60109`. A regra personalizada **100200** (Guest/Convidado habilitada) é mostrada mais abaixo.
+
+**SSH com usuário inexistente**, `Failed password for invalid user fakeuser` vindo de `192.168.197.130`, todos pela regra nativa **`5710`**. Aparecem 6 eventos: 3 em 19/12 (17:19) e 3 em 10/12 (14:39 a 14:40), as duas execuções do teste. A coluna `full_log` mostra o horário em UTC (20:19), três horas à frente do horário local exibido na coluna *Time* (17:19).
+
+![Falhas de SSH com fakeuser](../05-evidencias/screenshots/04-deteccao/07-ssh-failed-password.png)
 
 ## Regras personalizadas
 
@@ -82,7 +86,6 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**, ou n
 | `04-evento-4732.png` *(opcional: a tabela acima já cobre)* | Evento 4732 (adicionado a Administrators), com o SID do membro |
 | `05-evento-4624.png` | Evento 4624, com tipo de logon visível |
 | `06-ssh-invalid-user.png` | Evento SSH "invalid user" com IP de origem `192.168.197.130` |
-| `07-ssh-failed-password.png` | Evento `Failed password for invalid user` |
 | `08-ssh-accepted-password.png` | Evento `Accepted password` do usuário real |
 | `09-ssh-sessao-aberta.png` | Evento `new session N of user ...` |
 | `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
