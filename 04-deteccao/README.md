@@ -24,7 +24,7 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | 3 falhas de SSH em 120 s (força bruta) | Ubuntu | `sshd` | `rule.id: 100101` | **100101** / 10 |
 | Bloqueio automático do IP | Ubuntu | Active Response | `Host blocked by firewall-drop` | |
 | Conta Guest habilitada | Windows | Security 4722 | `rule.id: 100200` | **100200** / 12 |
-| Arquivo alterado / excluído | Windows e Ubuntu | FIM (syscheck) | `rule.groups: syscheck` | |
+| Arquivo alterado / excluído | Windows | FIM (syscheck) | `rule.groups: syscheck` | **550** / 7 (alterado), **553** / 7 (excluído) |
 
 ## Evidências coletadas (18/12/2026)
 
@@ -51,10 +51,12 @@ XML e explicação em [`02-configuracao/regras-customizadas/`](../02-configuraca
 
 | Atividade | Máquina | Mensagem no Wazuh |
 |---|---|---|
-| Arquivo em `company-data` alterado | Windows e Ubuntu | Integrity checksum changed |
-| Arquivo em `company-data` excluído | Windows e Ubuntu | File deleted |
+| `payroll.txt` em `C:\CompanyData` alterado | Windows | Integrity checksum changed (`550`, nível 7) |
+| `payroll.txt` em `C:\CompanyData` excluído | Windows | File deleted (`553`, nível 7) |
 
-Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
+Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**, ou no Discover com as colunas `syscheck.path`, `syscheck.event`, `rule.id`. Configuração em [`02-configuracao/fim-syscheck.md`](../02-configuracao/fim-syscheck.md).
+
+![Eventos de FIM](../05-evidencias/screenshots/04-deteccao/18-fim-windows-eventos.png)
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/04-deteccao/`)
 
@@ -74,8 +76,6 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
 | `12-alertas-regras-custom.png` | Alerta da regra **100200** (Guest habilitada), com `rule.id`, nível 12 e descrição |
 | `13-refresh-field-list.png` | *Index patterns → wazuh-archives → Refresh field list* (se foi necessário) |
 | `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
-| `18-fim-windows-alterado.png` | FIM (agente Windows): *Integrity checksum changed* |
-| `19-fim-windows-excluido.png` | FIM (agente Windows): *File deleted* |
-| `20-fim-linux-alterado.png` | FIM (agente Linux): *Integrity checksum changed* |
-| `21-fim-linux-excluido.png` | FIM (agente Linux): *File deleted* |
+| `20-fim-linux-alterado.png` *(opcional)* | FIM (agente Linux): *Integrity checksum changed* |
+| `21-fim-linux-excluido.png` *(opcional)* | FIM (agente Linux): *File deleted* |
 | `22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures observed from the same source IP*), nível 10 |
