@@ -32,6 +32,10 @@ No vídeo de referência a lista passou de cerca de 600 para 895 campos. Só dep
 
 Para gerar dados: no console da WindowsVM, tentar entrar com **senha errada 3 vezes**. Depois de atualizar, o painel mostra **3**.
 
+**Resultado no lab:** o painel mostra **3**, as três falhas de login geradas na WindowsVM.
+
+![Painel Failed Windows Logon](../../05-evidencias/screenshots/04-deteccao/14-painel-failed-logon.png)
+
 ## Painel 2: Line · "Windows account changes over time"
 
 | Item | Valor |
@@ -58,6 +62,10 @@ Os IDs monitorados:
 
 **Utilidade:** um pico de 4720 (várias contas criadas em pouco tempo) fica evidente no gráfico.
 
+**Resultado no lab:** os eventos aparecem divididos por Event ID (4738, 4722, 4732, 4733 e 4720) ao longo do tempo. Como todos ocorreram em poucos minutos, ficam como pontos no mesmo horário.
+
+![Painel Windows Account Changes](../../05-evidencias/screenshots/04-deteccao/15-painel-account-changes.png)
+
 ## Painel 3: Data table · "Linux failed SSH authentication activity"
 
 | Item | Valor |
@@ -79,6 +87,12 @@ Linhas (**Split rows**, agregação **Terms**), nesta ordem:
 > Se os nomes dos campos forem diferentes, abra um evento `Failed password` em **Discover** e veja quais campos de usuário e IP ele traz.
 
 **Leitura rápida:** o painel mostra quem tentou entrar por SSH na Ubuntu e de onde.
+
+**Resultado no lab:** três tentativas do usuário `fakeuser` contra o agente `UbuntuUser` (19/12/2026, ~17:19). O destino (`data.dstuser`) vem vazio (*Missing*), como esperado para usuário inexistente.
+
+![Painel Linux Failed SSH Authentication](../../05-evidencias/screenshots/04-deteccao/16-painel-ssh-tabela.png)
+
+> Para mostrar também **de onde** veio a tentativa, adicione ao painel uma linha *Terms* com o campo `data.srcip` (deve exibir `192.168.197.130`).
 
 ## 📸 Prints necessários (salvar em `05-evidencias/screenshots/04-deteccao/`)
 
