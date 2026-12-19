@@ -2,9 +2,9 @@
 
 ## Topologia
 
-| VM | Hostname sugerido | IP | Papel | Agente Wazuh |
+| VM | Hostname / agente | IP | Papel | Agente Wazuh |
 |---|---|---|---|---|
-| WindowsVM | `windows-atacante` | 192.168.197.130 | Atacante | **Sim** |
+| WindowsVM | `Pedro-Windows` (agente) | 192.168.197.130 | Atacante | **Sim** |
 | UbuntuLinux | `Pedro-Linux` | 192.168.197.129 | Vítima | **Sim** |
 | WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
