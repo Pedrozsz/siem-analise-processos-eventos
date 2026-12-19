@@ -9,7 +9,7 @@
 
 1. Tentar logar com um **usuário que não existe** e errar a senha várias vezes. Após 3 tentativas o SSH encerra com "No more password attempts":
    ```powershell
-   ssh usuario_falso@192.168.197.129
+   ssh fakeuser@192.168.197.129
    ```
 2. Logar com o **usuário real** e a senha correta:
    ```powershell
@@ -18,6 +18,12 @@
 3. Já dentro da sessão, executar um comando simples (`ip a`) para gerar atividade.
 
 > Se você repetiu o passo 1 várias vezes para simular força bruta, anote **quantas tentativas** e o **horário**.
+
+## Evidência da execução
+
+Realizada em **19/12/2026, por volta das 17:19**, com o usuário inexistente `fakeuser` (3 senhas erradas, seguido de `Permission denied (publickey,password)`):
+
+![SSH com falhas](../../05-evidencias/screenshots/03-simulacao/05-ssh-falhas.png)
 
 ## Teste da regra de força bruta (100101) e do Active Response
 
@@ -33,8 +39,8 @@ Com o Active Response ativo ([`06-resposta/active-response/`](../../06-resposta/
 
 | Situação | Mensagem típica |
 |---|---|
-| Usuário inexistente | `Connection reset by invalid user usuario_falso ...` |
-| Senha errada | `Failed password for invalid user usuario_falso from 192.168.197.130 port ...` |
+| Usuário inexistente | `Connection reset by invalid user fakeuser ...` |
+| Senha errada | `Failed password for invalid user fakeuser from 192.168.197.130 port ...` |
 | Login correto | `Accepted password for <usuario_real> from 192.168.197.130 port ...` |
 
 ## Preencher

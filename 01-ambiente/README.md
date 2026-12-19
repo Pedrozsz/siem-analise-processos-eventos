@@ -5,7 +5,7 @@
 | VM | Hostname / agente | IP | Papel | Agente Wazuh |
 |---|---|---|---|---|
 | WindowsVM | `Pedro-Windows` (agente) | 192.168.197.130 | Atacante | **Sim** |
-| UbuntuLinux | `Pedro-Linux` | 192.168.197.129 | Vítima | **Sim** |
+| UbuntuLinux | `Pedro-Linux` (agente `UbuntuUser`) | 192.168.197.129 | Vítima | **Sim** |
 | WazuhServer | `wazuh-server` | 192.168.197.128 | Manager + Indexer + Dashboard | n/a (servidor) |
 
 Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
