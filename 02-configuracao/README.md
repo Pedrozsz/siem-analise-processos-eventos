@@ -68,7 +68,7 @@ O agente Linux lê o syslog; confirme no `ossec.conf` (e anote aqui) que `/var/l
 
 ## 3. Monitoramento de integridade de arquivos (FIM)
 
-Detalhes e comandos em [`fim-syscheck.md`](fim-syscheck.md): pasta `company-data` monitorada em tempo real no Windows e no Linux.
+Detalhes e comandos em [`fim-syscheck.md`](fim-syscheck.md): pasta `C:\CompanyData` monitorada em tempo real no Windows (o Linux é opcional).
 
 ## 4. Regras customizadas
 
@@ -91,5 +91,4 @@ Regras carregadas no dashboard (*Server management → Rules*):
 | `07-syslog-sysmon.png` | `tail /var/log/syslog` com eventos do Sysmon | UbuntuLinux |
 | `08-discover-sysmon-linux.png` | *Discover* com o evento do `whoami` da UbuntuLinux | navegador |
 | `09-regras-customizadas.png` | Conteúdo do `local_rules.xml` | WazuhServer |
-| `10-fim-config-windows.png` | `<syscheck>` do `ossec.conf` do Windows com a nova pasta | WindowsVM |
-| `11-fim-config-linux.png` | `<syscheck>` do `ossec.conf` do Linux com `/opt/company-data` | UbuntuLinux |
+| `11-fim-config-linux.png` *(opcional)* | `<syscheck>` do `ossec.conf` do Linux com `/opt/company-data` | UbuntuLinux |
