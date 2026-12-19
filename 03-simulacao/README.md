@@ -17,9 +17,6 @@ Atividade gerada **da WindowsVM (192.168.197.130)**, contra ela mesma (contas e 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
 | `01-reconhecimento-windows.png` | `whoami`, `ipconfig /all`, `net user`, `net localgroup administrators` | WindowsVM |
-| `02-guest-antes-depois.png` | Gerenciamento do computador → Usuários, com o Convidado desabilitado e depois habilitado (ou a conta que você criou) | WindowsVM |
-| `03-criar-usuario-admin.png` | Comandos de criar usuário e adicioná-lo a administradores, e a listagem do grupo mostrando-o | WindowsVM |
-| `04-remover-excluir-usuario.png` | Comandos de remover do grupo e excluir o usuário | WindowsVM |
 | `05-ssh-falhas.png` | PowerShell com `ssh` para o usuário falso, senhas erradas e "No more password attempts" | WindowsVM |
 | `06-ssh-login-ok.png` | Login SSH com o usuário real e `ip a` | WindowsVM |
 | `08-falhas-login-windows.png` | Tela de login do Windows com a senha errada (3 tentativas) | WindowsVM |

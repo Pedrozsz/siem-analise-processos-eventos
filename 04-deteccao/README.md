@@ -11,12 +11,12 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 
 | Atividade | Máquina | Evento / log | Campo para buscar | `rule.id` / nível no Wazuh |
 |---|---|---|---|---|
-| Conta criada | Windows | Security 4720 | `data.win.system.eventID: 4720` | |
-| Conta excluída | Windows | Security 4726 | `data.win.system.eventID: 4726` | |
-| Adicionada ao grupo Administradores | Windows | Security 4732 | `data.win.system.eventID: 4732` | |
-| Login bem-sucedido (console / RDP) | Windows | Security 4624 | `data.win.system.eventID: 4624` | |
-| Falha de login | Windows | Security 4625 | `data.win.system.eventID: 4625` | |
-| Membro removido de grupo | Windows | Security 4733 | `data.win.system.eventID: 4733` | |
+| Conta criada | Windows | Security 4720 | `data.win.system.eventID: 4720` | 60109 |
+| Conta excluída | Windows | Security 4726 | `data.win.system.eventID: 4726` | 60111 |
+| Adicionada ao grupo Administradores | Windows | Security 4732 | `data.win.system.eventID: 4732` | 60154 e 60170 |
+| Login bem-sucedido (console / RDP) | Windows | Security 4624 | `data.win.system.eventID: 4624` | 60106 |
+| Falha de login | Windows | Security 4625 | `data.win.system.eventID: 4625` | 60122 |
+| Membro removido de grupo | Windows | Security 4733 | `data.win.system.eventID: 4733` | 60154 e 60170 |
 | SSH com usuário inexistente | Ubuntu | `sshd` | `invalid user` | |
 | SSH com senha errada (força bruta) | Ubuntu | `sshd` | `Failed password` | |
 | SSH com sucesso | Ubuntu | `sshd` | `Accepted password` | |
@@ -25,6 +25,18 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 | Bloqueio automático do IP | Ubuntu | Active Response | `Host blocked by firewall-drop` | |
 | Conta Guest habilitada | Windows | Security 4722 | `rule.id: 100200` | **100200** / 12 |
 | Arquivo alterado / excluído | Windows e Ubuntu | FIM (syscheck) | `rule.groups: syscheck` | |
+
+## Evidências coletadas (18/12/2026)
+
+**Falhas de login no Windows**, evento 4625, 3 ocorrências por volta das 22:18, todas pela regra nativa `60122`:
+
+![Falhas de login 4625](../05-evidencias/screenshots/04-deteccao/05b-falhas-login-4625.png)
+
+**Contas e grupos**, eventos 4720, 4722, 4726, 4732, 4733 e 4738 (13 ocorrências em 1 hora, entre 22:24 e 22:28), com as regras nativas que dispararam:
+
+![Eventos de contas e grupos](../05-evidencias/screenshots/04-deteccao/02-tabela-eventos-contas-grupos.png)
+
+> Nesta tabela o evento 4722 da conta **Guest** aparece pela regra nativa `60109`. A regra personalizada **100200** (Guest habilitada) deve ser conferida buscando `rule.id: 100200` no mesmo período.
 
 ## Regras personalizadas
 
@@ -49,9 +61,9 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**.
 | Arquivo | O que deve aparecer |
 |---|---|
 | `01-discover-filtro-windows.png` | *Discover* com `wazuh-archives-*`, filtro pela WindowsVM e período do teste |
-| `02-evento-4726.png` | Evento 4726 aberto, com `data.win.system.message` (conta excluída) |
-| `03-evento-4720.png` | Evento 4720 (conta criada), com Primary Group e UAC |
-| `04-evento-4732.png` | Evento 4732 (adicionado a Administrators), com o SID do membro |
+| `02-evento-4726.png` *(opcional: a tabela acima já cobre)* | Evento 4726 aberto, com `data.win.system.message` (conta excluída) |
+| `03-evento-4720.png` *(opcional: a tabela acima já cobre)* | Evento 4720 (conta criada), com Primary Group e UAC |
+| `04-evento-4732.png` *(opcional: a tabela acima já cobre)* | Evento 4732 (adicionado a Administrators), com o SID do membro |
 | `05-evento-4624.png` | Evento 4624, com tipo de logon visível |
 | `06-ssh-invalid-user.png` | Evento SSH "invalid user" com IP de origem `192.168.197.130` |
 | `07-ssh-failed-password.png` | Evento `Failed password for invalid user` |
