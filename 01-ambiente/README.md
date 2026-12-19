@@ -27,20 +27,6 @@ WindowsVM (`192.168.197.130`):
 
 ![IP da WindowsVM](../05-evidencias/screenshots/01-ambiente/02b-ip-windows.png)
 
-### Portas usadas
-
-| Porta | Uso | Sentido |
-|---|---|---|
-| 1514/tcp | Envio de eventos do agente | Windows e Ubuntu → WazuhServer |
-| 1515/tcp | Registro (enrollment) do agente | Windows e Ubuntu → WazuhServer |
-| 443/tcp | Dashboard (HTTPS) | Navegador → WazuhServer |
-| 55000/tcp | API do Wazuh | Interno |
-| 22/tcp | SSH (administração e alvo da força bruta) | → UbuntuLinux / WazuhServer |
-
-> Se o servidor não receber eventos de uma VM, verifique se algo bloqueia o acesso dela à porta **1514** do IP do servidor.
-
-> 📸 **COLOQUE O PRINT AQUI:** diagrama da topologia → `05-evidencias/screenshots/01-ambiente/01-topologia.png`
-
 ## Instalação
 
 ### 1. WazuhServer (all-in-one: manager + indexer + dashboard)
