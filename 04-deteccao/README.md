@@ -47,6 +47,14 @@ Como o Wazuh enxergou a atividade de [`03-simulacao/`](../03-simulacao/). A expl
 
 XML e explicação em [`02-configuracao/regras-customizadas/`](../02-configuracao/regras-customizadas/). Quando a conta Guest é habilitada, disparam **duas** coisas: o alerta nativo genérico (`60109`, qualquer conta habilitada ou criada) e o **100200**, específico para a Guest.
 
+### Evidência: regra 100101 disparando (16/12/2026)
+
+A regra **100101** (*Multiple SSH login failures observed from the same source IP*) disparou em **17:06:27** e **17:17:34**. Antes de cada disparo aparecem os alertas individuais das falhas (`sshd: authentication failed`, `PAM: User login failed`) e, no primeiro, também `syslog: User missed the password more than one time` e `sshd: connection reset`:
+
+![Alerta da regra 100101](../05-evidencias/screenshots/04-deteccao/22-alerta-100101.png)
+
+Isso mostra a diferença entre os alertas isolados e o alerta consolidado de força bruta, que é o gatilho do Active Response.
+
 ## FIM (arquivos)
 
 | Atividade | Máquina | Mensagem no Wazuh |
@@ -78,4 +86,3 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**, ou n
 | `17-dashboard-completo.png` | **Dashboard inteiro** com os 3 painéis e o nome visível |
 | `20-fim-linux-alterado.png` *(opcional)* | FIM (agente Linux): *Integrity checksum changed* |
 | `21-fim-linux-excluido.png` *(opcional)* | FIM (agente Linux): *File deleted* |
-| `22-alerta-100101.png` | Alerta **100101** (*Multiple SSH login failures observed from the same source IP*), nível 10 |
