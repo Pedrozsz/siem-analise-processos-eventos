@@ -47,7 +47,7 @@ Ao final, o instalador mostra o usuário `admin` e a senha gerada. **Não commit
 
 | VM | SO | Recursos |
 |---|---|---|
-| UbuntuLinux | Ubuntu Server 24.04, com **OpenSSH** instalado | 2 CPUs, 4 GB RAM, 50 GB disco, rede NAT |
+| UbuntuLinux | Ubuntu 26.04.1 LTS (kernel 7.0.0-48-generic), com **OpenSSH** instalado | 2 CPUs, 4 GB RAM, 50 GB disco, rede NAT |
 | WindowsVM | Windows 10 Pro | 2 CPUs, 4 GB RAM, 60 GB disco, rede NAT |
 
 Opcional no Windows: habilitar a Área de Trabalho Remota (RDP) para trabalhar na VM de forma mais confortável que pelo console do VMware.
