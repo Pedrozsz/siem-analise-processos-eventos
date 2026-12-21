@@ -28,7 +28,6 @@ Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e
 
 **Por que existe:** o Wazuh já tem um alerta genérico ("user account enabled or created", regra `60109`) para **qualquer** conta habilitada ou criada. A regra `100200` é **mais específica**: avisa só quando é a conta Guest, que o Windows mantém desabilitada por padrão. Habilitá-la é um sinal de risco.
 
-> 💡 A descrição da regra contém um prefixo (`MYDFIR-Steven`) herdado do vídeo de referência. Para o seu write-up você pode trocar por um nome seu e recarregar as regras.
 
 ## Regra 100101: múltiplas falhas de SSH (força bruta)
 
