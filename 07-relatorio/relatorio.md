@@ -1,0 +1,114 @@
+# Relatório: análise de processos e eventos com Wazuh SIEM
+
+**Autor:** Pedro · **Data:** dezembro de 2026 · **Uso:** educacional, em VMs isoladas
+
+## 1. Resumo
+
+Montei um laboratório com três VMs para observar como o Wazuh coleta, correlaciona e alerta sobre atividade suspeita. Executei força bruta por SSH, criação e habilitação de contas e grupos no Windows, falhas de logon e alteração de arquivo monitorado (FIM). Criei duas regras personalizadas (100200 e 100101), configurei Active Response e montei um dashboard com 3 painéis. O principal aprendizado foi que regras escritas sem testar (inclusive as geradas por IA) falham: a regra 100200 só passou a disparar depois de considerar o idioma do Windows (pt-BR).
+
+## 2. Ambiente
+
+![Topologia](../05-evidencias/screenshots/01-ambiente/01-topologia.png)
+
+| VM | IP | Papel |
+|---|---|---|
+| WindowsVM (`Pedro-Windows`) | 192.168.197.130 | Atacante (também com agente Wazuh) |
+| UbuntuLinux (`Pedro-Linux`, agente `UbuntuUser`) | 192.168.197.129 | Vítima, agente Wazuh |
+| WazuhServer (`pedroPC`) | 192.168.197.128 | Manager + Indexer + Dashboard |
+
+Detalhes e prints de IP/agentes: [`01-ambiente`](../01-ambiente/README.md).
+
+## 3. Metodologia
+
+1. Instalação do Wazuh (all-in-one) e dos agentes (MSI no Windows, DEB no Linux). Ambos ficaram **Active**.
+2. Sysmon instalado, enviando eventos ao Wazuh. <!-- PENDENTE: print do Discover com eventos Sysmon e informar em qual SO (Windows/Linux) -->
+3. FIM no Windows sobre `C:\CompanyData` ([config](../02-configuracao/fim-syscheck.md)).
+4. Regras personalizadas ([local_rules.xml](../02-configuracao/regras-customizadas/local_rules.xml)):
+   - **100200** (nível 12): conta Guest/Convidado habilitada (evento 4722), MITRE T1078.
+   - **100101** (nível 10): 3 falhas SSH (regra 5760) em 120 s do mesmo IP, MITRE T1110.
+5. Active Response `firewall-drop` ligado à regra 100101, configurado no `ossec.conf` do manager ([detalhes](../06-resposta/README.md)).
+6. Dashboard com 3 painéis: falhas de logon (4625), mudanças de conta e tabela de falhas SSH.
+
+![ossec.conf com Active Response](../05-evidencias/screenshots/06-resposta/01-ossec-conf-active-response.png)
+
+## 4. Atividades e resultados
+
+| Data | Atividade | Resultado |
+|---|---|---|
+| 10/12 | SSH com usuário inexistente `fakeuser` | Regra 5710 (usuário inválido) |
+| 10/12 | Criação, alteração e exclusão de `payroll.txt` | FIM: regra 550 (modificado) e 553 (excluído) |
+| 16/12 | Força bruta SSH | Regra 100101 disparou (17:06 e 17:17) |
+| 18/12 | Logons falhos no Windows | Evento 4625, regra 60122 |
+| 18/12 | Conta `stundent1` criada, adicionada a `administradores` e excluída | Regras 60109, 60110, 60111, 60154/60170 |
+| 19/12 | Habilitação da conta Convidado | Regra 100200 disparou às 18:04:16 |
+
+### 4.1 Força bruta SSH
+
+![Falhas SSH](../05-evidencias/screenshots/03-simulacao/05-ssh-falhas.png)
+![Failed password no Discover](../05-evidencias/screenshots/04-deteccao/07-ssh-failed-password.png)
+![Login SSH bem-sucedido](../05-evidencias/screenshots/03-simulacao/06-ssh-login-ok.png)
+![Alerta 100101](../05-evidencias/screenshots/04-deteccao/22-alerta-100101.png)
+
+<!-- PENDENTE: 04-deteccao/08-ssh-accepted-password.png (evento Accepted password) -->
+
+### 4.2 Contas e grupos no Windows
+
+![Criar usuário](../05-evidencias/screenshots/03-simulacao/03-criar-usuario.png)
+![Admin e exclusão](../05-evidencias/screenshots/03-simulacao/04-admin-e-exclusao.png)
+![Tabela de eventos](../05-evidencias/screenshots/04-deteccao/02-tabela-eventos-contas-grupos.png)
+![Falhas 4625](../05-evidencias/screenshots/04-deteccao/05b-falhas-login-4625.png)
+
+### 4.3 Regra 100200 (Guest habilitada)
+
+![Teste da regra](../05-evidencias/screenshots/03-simulacao/09-teste-regra-100200.png)
+![Alertas das regras customizadas](../05-evidencias/screenshots/04-deteccao/12-alertas-regras-custom.png)
+
+### 4.4 FIM
+
+![FIM config](../05-evidencias/screenshots/02-configuracao/10-fim-config-windows.png)
+![FIM eventos](../05-evidencias/screenshots/04-deteccao/18-fim-windows-eventos.png)
+
+### 4.5 Dashboard
+
+![Failed logon](../05-evidencias/screenshots/04-deteccao/14-painel-failed-logon.png)
+![Account changes](../05-evidencias/screenshots/04-deteccao/15-painel-account-changes.png)
+![SSH tabela](../05-evidencias/screenshots/04-deteccao/16-painel-ssh-tabela.png)
+
+### 4.6 Active Response
+
+A configuração está evidenciada acima. <!-- PENDENTE: 06-resposta/05-alerta-100101-e-bloqueio.png e 06-iptables-drop.png. Só afirmar que o bloqueio funcionou depois de ter esses prints. -->
+
+## 5. Mapeamento MITRE ATT&CK
+
+| Técnica | Atividade | Origem |
+|---|---|---|
+| T1110 Brute Force | SSH com senhas erradas | Regra 100101 |
+| T1078 Valid Accounts | Conta Convidado habilitada | Regra 100200 |
+| T1136.001 Create Account: Local (sugerido) | Criação de `stundent1` | Eventos 4720 |
+| T1098 Account Manipulation (sugerido) | Inclusão em `administradores` | Eventos 4732 |
+
+## 6. Lições aprendidas
+
+- **Idioma importa:** no Windows pt-BR a conta é `Convidado`, não `Guest`. A regra 100200 só funcionou com `(?i)^(guest|convidado)$` e `type="pcre2"`.
+- **Prefixo `data.`:** no Discover o campo é `data.win.system.eventID`; dentro da regra XML é `win.system.eventID`.
+- **Reload não é retroativo:** regras novas valem só para eventos novos; é preciso repetir a ação depois do Reload.
+- **Atualizar a lista de campos** do index pattern para os campos aparecerem em filtros e painéis.
+- **Regras geradas por IA precisam de teste**, como ocorreu com a 100200.
+- **Horário:** a coluna Time do Discover está em horário local (UTC-3); o `full_log` mostra UTC.
+- **Active Response sem `<timeout>`** mantém o bloqueio até remoção manual (`iptables -D`).
+
+## 7. Mitigações recomendadas
+
+- SSH somente com chave, `fail2ban` ou equivalente e bloqueio por IP.
+- Manter a conta Convidado desabilitada e alertar sobre alterações no grupo de administradores.
+- Definir `<timeout>` no Active Response e uma lista de IPs confiáveis (whitelist).
+
+## 8. Limitações
+
+- Ambiente pequeno e controlado; sem tráfego legítimo realista.
+- FIM no Linux não foi executado.
+- Evidência do bloqueio do Active Response e dos eventos do Sysmon ainda pendente.
+
+## 9. Referências
+
+Ver [`REFERENCIAS.md`](../REFERENCIAS.md).
