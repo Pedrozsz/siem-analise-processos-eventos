@@ -10,12 +10,7 @@
 
 Rede: as três VMs estão na mesma sub-rede `192.168.197.0/24`
 
-```
- [WindowsVM] ── ataque ──► [UbuntuLinux]
-   .130  │                    .129  │
-   agente│                    agente│
-         └──── eventos (1514) ──────┴──────► [WazuhServer .128]
-```
+![Topologia do laboratório](../05-evidencias/screenshots/01-ambiente/01-topologia.png)
 
 ### Endereços IP confirmados
 
@@ -76,7 +71,6 @@ Resultado: os dois agentes **Active**, nenhum desconectado.
 
 | Arquivo | O que deve aparecer | VM |
 |---|---|---|
-| `01-topologia.png` | Diagrama com as 3 VMs, IPs e papéis | — |
 | `03-instalacao-wazuh-ok.png` | Fim da instalação com sucesso (**borre a senha**) | WazuhServer |
 | `04-dashboard-login.png` | Login em `https://192.168.197.128` | navegador |
 | `05-deploy-agent-windows.png` | Tela *Deploy new agent* preenchida para Windows | navegador |

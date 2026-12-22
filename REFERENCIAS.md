@@ -9,7 +9,6 @@
 | 3 | https://youtu.be/e7453Rhj1_o | Primeiro dashboard no Wazuh: painéis Metric (falha de logon 4625), Line (mudanças de conta) e Data table (falhas de SSH); atualização da lista de campos do index pattern | `04-deteccao/dashboards` |
 | 4 | https://youtu.be/wkfW_qu6kDw | FIM em tempo real no Windows e no Linux; criação da regra personalizada 100200 (Guest habilitada), uso de IA para rascunhar e depurar a regra | `02-configuracao`, `03-simulacao`, `04-deteccao` |
 | 5 | https://youtu.be/jLJHIEmvXVY | Regra de força bruta por SSH (100101) e **Active Response** com `firewall-drop`: configuração, teste e como desfazer o bloqueio | `02-configuracao`, `06-resposta` |
-| 6 | https://youtu.be/jspmnZVVKO4 | _aguardando transcrição_ | |
 
 ## Documentação
 - Ultimate Windows Security (referência dos Event IDs): https://www.ultimatewindowssecurity.com

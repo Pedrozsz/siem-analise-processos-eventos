@@ -12,10 +12,7 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 | **UbuntuLinux** | `192.168.197.129` | **Vítima** (agente Wazuh + Sysmon for Linux) |
 | **WazuhServer** | `192.168.197.128` | **Manager + Indexer + Dashboard** (acesso administrativo por SSH) |
 
-```
- [WindowsVM]  ──── ataque ────►  [UbuntuLinux]  ──── eventos/logs ────►  [WazuhServer]
- .130 (atacante)                  .129 (vítima)      agente → porta 1514     .128 (manager+indexer+dashboard)
-```
+![Topologia](05-evidencias/screenshots/01-ambiente/01-topologia.png)
 
 ## Estrutura do repositório
 
@@ -27,7 +24,7 @@ Laboratório simples para demonstrar como um SIEM (Wazuh) coleta, correlaciona e
 | [`04-deteccao/`](04-deteccao/) | Alertas gerados e análise no dashboard | ✅ ver pasta |
 | [`05-evidencias/`](05-evidencias/) | **Onde ficam todas as imagens e logs de prova** | |
 | [`06-resposta/`](06-resposta/) | Active Response e mitigação | ✅ ver pasta |
-| [`07-relatorio/`](07-relatorio/) | Relatório final | |
+| [`07-relatorio/`](07-relatorio/) | **[Relatório final](07-relatorio/relatorio.md)** | |
 | [`REFERENCIAS.md`](REFERENCIAS.md) | Vídeos usados como base e o que cada um cobre | |
 
 ## Onde colocar as imagens de prova
