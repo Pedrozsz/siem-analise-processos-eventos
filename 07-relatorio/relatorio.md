@@ -52,7 +52,9 @@ Detalhes e prints de IP/agentes: [`01-ambiente`](../01-ambiente/README.md).
 ![Login SSH bem-sucedido](../05-evidencias/screenshots/03-simulacao/06-ssh-login-ok.png)
 ![Alerta 100101](../05-evidencias/screenshots/04-deteccao/22-alerta-100101.png)
 
-<!-- PENDENTE: 04-deteccao/08-ssh-accepted-password.png (evento Accepted password) -->
+Login bem-sucedido no Discover (regra 5715, usuário `ubuntuuser`, origem `192.168.197.130`):
+
+![Accepted password](../05-evidencias/screenshots/04-deteccao/08-ssh-accepted-password.png)
 
 ### 4.2 Contas e grupos no Windows
 
@@ -79,7 +81,13 @@ Detalhes e prints de IP/agentes: [`01-ambiente`](../01-ambiente/README.md).
 
 ### 4.6 Active Response
 
-A configuração está evidenciada acima. <!-- PENDENTE: 06-resposta/05-alerta-100101-e-bloqueio.png e 06-iptables-drop.png. Só afirmar que o bloqueio funcionou depois de ter esses prints. -->
+A cadeia completa foi observada: falhas de senha SSH (regra 5760), correlação pela regra 100101 e, em seguida, o alerta 651 (*Host Blocked by firewall-drop Active Response*) para o IP `192.168.197.130`. Isso ocorreu em 16/12, 19/12 e 27/12 (16:14:34 a 16:14:44).
+
+![Alertas 100101 e 651](../05-evidencias/screenshots/06-resposta/05-alerta-100101-e-bloqueio.png)
+
+No Ubuntu, o `iptables -L -n` mostra o `DROP` do IP atacante em `INPUT` e `FORWARD`. Em seguida o bloqueio foi removido manualmente com `iptables -D INPUT 1` e `-D FORWARD 1`, e a listagem final ficou vazia.
+
+![iptables com DROP e remoção](../05-evidencias/screenshots/06-resposta/06-iptables-drop.png)
 
 ## 5. Mapeamento MITRE ATT&CK
 
@@ -110,7 +118,7 @@ A configuração está evidenciada acima. <!-- PENDENTE: 06-resposta/05-alerta-1
 
 - Ambiente pequeno e controlado; sem tráfego legítimo realista.
 - FIM no Linux não foi executado.
-- Evidência do bloqueio do Active Response ainda pendente.
+- O Active Response foi testado sem `timeout`, então o bloqueio só saiu com remoção manual.
 
 ## 9. Referências
 

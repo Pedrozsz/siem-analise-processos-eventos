@@ -102,7 +102,4 @@ O ping da WindowsVM volta a responder.
 | `02-agent-control-L.png` | `agent_control -L` listando `firewall-drop` | WazuhServer |
 | `03-ping-continuo.png` | Ping respondendo, e depois *Request timed out* | WindowsVM |
 | `04-ssh-tres-falhas.png` | PowerShell com as 3 tentativas e *Permission denied* | WindowsVM |
-| `05-alerta-100101-e-bloqueio.png` | *Discover* com a regra 100101 e o evento **Host blocked by firewall-drop** | navegador |
-| `06-iptables-drop.png` | `iptables -L -n --line-numbers` com `192.168.197.130` em DROP | UbuntuLinux |
-| `07-iptables-removido.png` | Comandos `iptables -D` e a listagem sem o IP | UbuntuLinux |
 | `08-conectividade-restaurada.png` | Ping voltando a responder | WindowsVM |
