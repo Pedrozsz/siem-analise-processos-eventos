@@ -86,7 +86,6 @@ Onde ver: **Agents → (agente) → File Integrity Monitoring → Events**, ou n
 | `04-evento-4732.png` *(opcional: a tabela acima já cobre)* | Evento 4732 (adicionado a Administrators), com o SID do membro |
 | `05-evento-4624.png` | Evento 4624, com tipo de logon visível |
 | `06-ssh-invalid-user.png` | Evento SSH "invalid user" com IP de origem `192.168.197.130` |
-| `08-ssh-accepted-password.png` | Evento `Accepted password` do usuário real |
 | `09-ssh-sessao-aberta.png` | Evento `new session N of user ...` |
 | `10-ssh-sessao-fechada.png` | Evento de sessão fechada e *View surrounding documents* |
 | `11-sysmon-comandos.png` | Evento do Sysmon for Linux com o comando executado e o `TerminalSessionId` |
