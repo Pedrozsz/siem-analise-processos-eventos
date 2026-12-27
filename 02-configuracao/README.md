@@ -50,6 +50,8 @@ Reiniciar o serviço **Wazuh** em `services.msc`.
 
 > Observação do vídeo 1: antes dessa alteração, buscar "sysmon" retornava só o evento do serviço, não eventos gerados pelo Sysmon.
 
+![Eventos do Sysmon no Discover](../05-evidencias/screenshots/02-configuracao/05-discover-sysmon-windows.png)
+
 ## 2. Sysmon for Linux (UbuntuLinux)
 
 1. Seguir as instruções de instalação para Ubuntu do repositório **Sysinternals/SysmonForLinux** (adicionar o repositório da Microsoft).
@@ -86,7 +88,6 @@ Regras carregadas no dashboard (*Server management → Rules*):
 | `02-sysmon-servico.png` | `services.msc` com o serviço Sysmon em execução | WindowsVM |
 | `03-ossec-conf-windows.png` | `ossec.conf` com o novo `<localfile>` do Sysmon | WindowsVM |
 | `04-restart-agente-windows.png` | Reinício do serviço Wazuh | WindowsVM |
-| `05-discover-sysmon-windows.png` | *Discover* com eventos do canal `Microsoft-Windows-Sysmon/Operational` | navegador |
 | `06-sysmon-linux-instalado.png` | Instalação do Sysmon for Linux e `sysmon -i` concluído | UbuntuLinux |
 | `07-syslog-sysmon.png` | `tail /var/log/syslog` com eventos do Sysmon | UbuntuLinux |
 | `08-discover-sysmon-linux.png` | *Discover* com o evento do `whoami` da UbuntuLinux | navegador |

@@ -21,7 +21,10 @@ Detalhes e prints de IP/agentes: [`01-ambiente`](../01-ambiente/README.md).
 ## 3. Metodologia
 
 1. Instalação do Wazuh (all-in-one) e dos agentes (MSI no Windows, DEB no Linux). Ambos ficaram **Active**.
-2. Sysmon instalado, enviando eventos ao Wazuh. <!-- PENDENTE: print do Discover com eventos Sysmon e informar em qual SO (Windows/Linux) -->
+2. Sysmon instalado na WindowsVM, enviando eventos ao Wazuh (canal `Microsoft-Windows-Sysmon/Operational`).
+
+   ![Eventos Sysmon no Discover](../05-evidencias/screenshots/02-configuracao/05-discover-sysmon-windows.png)
+
 3. FIM no Windows sobre `C:\CompanyData` ([config](../02-configuracao/fim-syscheck.md)).
 4. Regras personalizadas ([local_rules.xml](../02-configuracao/regras-customizadas/local_rules.xml)):
    - **100200** (nível 12): conta Guest/Convidado habilitada (evento 4722), MITRE T1078.
@@ -107,7 +110,7 @@ A configuração está evidenciada acima. <!-- PENDENTE: 06-resposta/05-alerta-1
 
 - Ambiente pequeno e controlado; sem tráfego legítimo realista.
 - FIM no Linux não foi executado.
-- Evidência do bloqueio do Active Response e dos eventos do Sysmon ainda pendente.
+- Evidência do bloqueio do Active Response ainda pendente.
 
 ## 9. Referências
 
