@@ -40,7 +40,7 @@
 ## Checklist de provas
 
 - [ ] 01-ambiente: 5 de 10 enviados
-- [ ] 02-configuracao: 2 de 12 enviados
+- [ ] 02-configuracao: 3 de 12 enviados
 - [ ] 03-simulacao: 6 de 8 enviados
 - [ ] 04-deteccao: 9 de 23 enviados
 - [ ] 06-resposta: 1 de 8 enviados
