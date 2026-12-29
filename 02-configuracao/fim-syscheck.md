@@ -10,7 +10,7 @@ O FIM faz o Wazuh avisar quando um arquivo em uma pasta monitorada é **alterado
 
 ## Windows (WindowsVM)
 
-1. Criar a pasta e um arquivo de teste (ajuste ao nome que você usou):
+1. Criei a pasta e um arquivo de teste:
    ```
    C:\CompanyData\payroll.txt
    ```
@@ -25,21 +25,13 @@ Resultado no lab: a linha da pasta `C:\CompanyData` foi adicionada logo abaixo d
 
 ![ossec.conf com a pasta monitorada](../05-evidencias/screenshots/02-configuracao/10-fim-config-windows.png)
 
-## Linux (UbuntuLinux): opcional
+## Linux (UbuntuLinux)
 
-> Parte opcional: registre aqui somente se você também testou o FIM na Ubuntu.
+A pasta `/opt/company-data` também está configurada para monitoramento em tempo real no agente Linux (o log do agente registra `Directory set for real time monitoring: '/opt/company-data'`). Não gerei nem registrei eventos de teste nela, então os resultados abaixo são só do Windows.
 
-```bash
-sudo mkdir /opt/company-data
-echo "payroll data" | sudo tee /opt/company-data/test.txt
-sudo nano /var/ossec/etc/ossec.conf
-```
-
-Dentro de `<syscheck>`:
 ```xml
 <directories realtime="yes">/opt/company-data</directories>
 ```
-Salvar e reiniciar o agente: `sudo systemctl restart wazuh-agent`.
 
 ## Teste
 
@@ -63,12 +55,4 @@ Arquivo `C:\CompanyData\payroll.txt` (o Wazuh registra o caminho em minúsculas)
 
 ![Eventos de FIM no Discover](../05-evidencias/screenshots/04-deteccao/18-fim-windows-eventos.png)
 
-Referência: documentação do Wazuh sobre *File integrity monitoring* (opções de monitoramento em tempo real e atributos registrados).
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/02-configuracao/` e `04-deteccao/`)
-
-| Arquivo | O que deve aparecer |
-|---|---|
-| `02-configuracao/11-fim-config-linux.png` *(opcional)* | `ossec.conf` do Linux com a linha de `/opt/company-data` |
-| `04-deteccao/20-fim-linux-alterado.png` *(opcional)* | FIM do agente Linux: *Integrity checksum changed* |
-| `04-deteccao/21-fim-linux-excluido.png` *(opcional)* | FIM do agente Linux: *File deleted* |
+Referência: documentação do Wazuh sobre *File integrity monitoring*.

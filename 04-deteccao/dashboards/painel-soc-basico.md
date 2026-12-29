@@ -2,7 +2,7 @@
 
 Dashboard que resume o que foi gerado em [`03-simulacao/`](../../03-simulacao/): falhas de login no Windows, mudanças de contas no Windows e falhas de SSH no Linux.
 
-**Nome sugerido do dashboard:** `SIEM Wazuh - Visão geral de atividade`
+**Nome do dashboard:** `SIEM Wazuh - Visão geral de atividade`
 
 ## Como criar o dashboard
 
@@ -18,7 +18,7 @@ Se ao buscar `data.win.system.eventID` o campo não aparecer, ou o evento mostra
 2. Abrir **`wazuh-archives-*`**.
 3. Clicar em **Refresh field list** (canto superior direito) e confirmar.
 
-No vídeo de referência a lista passou de cerca de 600 para 895 campos. Só depois disso o campo aparece nas agregações.
+Só depois disso o campo aparece nas agregações.
 
 > Buscar apenas `4625` gera **falsos positivos** (por exemplo, chave de registro ou checagem de auditoria). Sempre busque pelo **campo** `data.win.system.eventID`.
 
@@ -93,7 +93,3 @@ Linhas (**Split rows**, agregação **Terms**), nesta ordem:
 ![Painel Linux Failed SSH Authentication](../../05-evidencias/screenshots/04-deteccao/16-painel-ssh-tabela.png)
 
 > Para mostrar também **de onde** veio a tentativa, adicione ao painel uma linha *Terms* com o campo `data.srcip` (deve exibir `192.168.197.130`).
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/04-deteccao/`)
-
-Ver a tabela em [`../README.md`](../README.md) (itens 13 a 17).

@@ -7,8 +7,8 @@ Arquivo: [`local_rules.xml`](local_rules.xml). No servidor fica em `/var/ossec/e
 | Regra | Origem | Função |
 |---|---|---|
 | `100001` | Exemplo que já vem no Wazuh | SSH com falha vindo do IP `1.1.1.1`. **Não é disparada pelo lab** (o IP do atacante é `192.168.197.130`). |
-| **`100200`** | **Criada no projeto** | Alerta quando a conta **Guest (Convidado)** do Windows é **habilitada** |
-| **`100101`** | **Criada no projeto** | **3 falhas de login SSH** do mesmo IP em 120 s (força bruta) |
+| **`100200`** | **Criada por mim** | Alerta quando a conta **Guest (Convidado)** do Windows é **habilitada** |
+| **`100101`** | **Criada por mim** | **3 falhas de login SSH** do mesmo IP em 120 s (força bruta) |
 
 Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e nível:
 
@@ -42,7 +42,7 @@ Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e
 
 **Por que existe:** sem ela, o Wazuh gera alertas separados por falha (senha errada, conexão encerrada, falha de PAM) mas nada que diga "isso é força bruta". Esta regra resume as três falhas em **um alerta** e é o **gatilho do Active Response** (ver [`06-resposta/active-response/`](../../06-resposta/active-response/)).
 
-> A regra foi rascunhada com ajuda de IA (pedido: "regra para ≥ 3 falhas de login SSH") e testada no lab.
+> Parti de um rascunho (gerado com ajuda de IA, a partir do pedido "regra para 3 ou mais falhas de login SSH") e testei tudo no lab antes de confiar na regra.
 
 **Disparo no lab (16/12/2026):** a regra gerou alerta às 17:06:27 e 17:17:34, logo depois das falhas individuais.
 
@@ -50,7 +50,7 @@ Regras carregadas no dashboard (*Server management → Rules*), com ID, grupos e
 
 ## Como a regra 100200 foi depurada (lição aprendida)
 
-O primeiro rascunho (gerado com ajuda de IA) **não disparou**. O que se descobriu:
+O primeiro rascunho **não disparou**. O que descobri:
 
 | Problema | Correção |
 |---|---|
