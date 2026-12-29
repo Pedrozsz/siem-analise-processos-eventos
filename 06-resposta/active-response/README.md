@@ -20,7 +20,7 @@ Sem essa regra, o Wazuh só gerava alertas individuais (senha errada, conexão e
 
 ## 2. Configurar o Active Response (no WazuhServer)
 
-Editar `/var/ossec/etc/ossec.conf` **no servidor**:
+Editei `/var/ossec/etc/ossec.conf` **no servidor**:
 
 ```bash
 sudo nano /var/ossec/etc/ossec.conf
@@ -64,12 +64,40 @@ sudo /var/ossec/bin/agent_control -L
 
 A saída deve listar **`firewall-drop`** entre as respostas ativas disponíveis.
 
-## 4. Testar (WindowsVM)
+## 4. Testar
 
-1. Ping contínuo para a vítima: `ping -t 192.168.197.129` (deve responder).
-2. Em **outro** PowerShell, tentar SSH com senha errada **3 vezes**: `ssh <usuario>@192.168.197.129`.
-3. O ping passa a dar **"Request timed out"**: a UbuntuLinux bloqueou o IP da Windows.
-4. No dashboard (*Discover*, filtrando pelo agente Linux), aparecem a regra **"Multiple SSH login failures observed from the same source IP"** e, logo acima, o evento **"Host blocked by firewall-drop Active Response"**.
+1. (Opcional) Ping contínuo da WindowsVM para a vítima: `ping -t 192.168.197.129`.
+2. Na WindowsVM, tentar SSH com **usuário existente** e senha errada, **3 vezes** em menos de 2 minutos:
+   ```powershell
+   ssh ubuntuuser@192.168.197.129
+   ```
+   > Com um usuário inexistente (`fakeuser`) o Wazuh gera a regra `5710`, e a `100101` só conta a `5760`. Por isso o teste precisa de um usuário real.
+3. No Discover (`wazuh-alerts-*`, período curto), buscar `rule.id:(5760 or 100101 or 651)`.
+
+### Resultado (27/12/2026)
+
+| Horário | `rule.id` | Descrição |
+|---|---|---|
+| 16:14:34 e 16:14:38 | 5760 | sshd: authentication failed |
+| 16:14:42 | **100101** | Multiple SSH login failures observed from the same source IP |
+| 16:14:44 | **651** | Host Blocked by firewall-drop Active Response |
+
+O mesmo encadeamento (100101 e depois 651) também ocorreu em 16/12 e 19/12:
+
+![Alertas 100101 e 651](../../05-evidencias/screenshots/06-resposta/05-alerta-100101-e-bloqueio.png)
+
+No Ubuntu, `sudo iptables -L -n` mostrou `DROP` para `192.168.197.130` em `INPUT` e `FORWARD`. Em seguida removi as duas regras (passo 5) e a listagem final ficou vazia:
+
+![iptables com DROP e remoção](../../05-evidencias/screenshots/06-resposta/06-iptables-drop.png)
+
+### Se não aparecer o bloqueio
+
+| Sintoma | O que verificar |
+|---|---|
+| Nem a regra 5760 aparece | O agente Linux está enviando o log do SSH? `sudo /var/ossec/bin/wazuh-control status` deve mostrar `wazuh-logcollector is running`. Se não, `sudo systemctl restart wazuh-agent`. Em um dos testes ele não estava rodando e nenhuma falha de SSH chegava ao Wazuh |
+| Aparece a 5710 e não a 5760 | Foi usado usuário inexistente. Use um usuário real com senha errada |
+| Aparece a 100101 e não o bloqueio | `firewall-drop` carregado? `sudo /var/ossec/bin/agent_control -L` no servidor. Confira o bloco `<active-response>` e reinicie o manager |
+| Nada do agente chega | `agent_control -l` no servidor (agente **Active**?) e `sudo tail /var/ossec/logs/ossec.log` no Ubuntu |
 
 ## 5. Desfazer o bloqueio (UbuntuLinux)
 
@@ -87,19 +115,10 @@ sudo iptables -D FORWARD 1
 sudo iptables -L -n --line-numbers   # conferir que sumiu
 ```
 
-O ping da WindowsVM volta a responder.
+A WindowsVM volta a ter acesso ao Ubuntu.
 
-## Mitigações complementares (para o relatório)
+## Mitigações complementares
 - Desabilitar login por senha no SSH e usar chaves.
 - Bloquear login direto como `root`.
 - Usar `fail2ban` ou limitar tentativas no próprio SSH.
 - Definir `timeout` no Active Response para não deixar IPs bloqueados indefinidamente.
-
-## 📸 Prints necessários (salvar em `05-evidencias/screenshots/06-resposta/`)
-
-| Arquivo | O que deve aparecer | Onde |
-|---|---|---|
-| `02-agent-control-L.png` | `agent_control -L` listando `firewall-drop` | WazuhServer |
-| `03-ping-continuo.png` | Ping respondendo, e depois *Request timed out* | WindowsVM |
-| `04-ssh-tres-falhas.png` | PowerShell com as 3 tentativas e *Permission denied* | WindowsVM |
-| `08-conectividade-restaurada.png` | Ping voltando a responder | WindowsVM |

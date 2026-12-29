@@ -23,7 +23,7 @@ Como encontrar e interpretar, no dashboard, cada evento gerado em `03-simulacao/
 
 ### Como interpretar os campos importantes
 
-**SID (Security Identifier)** tem o formato `S-R-X-Y...`. O **último bloco é o RID** (identificador relativo da conta). RIDs conhecidos: `500` Administrador, `501` Convidado, `502` krbtgt. Contas criadas depois começam em `1000+` (por exemplo `1001` = primeiro usuário, `1002` = `student1`).
+**SID (Security Identifier)** tem o formato `S-R-X-Y...`. O **último bloco é o RID** (identificador relativo da conta). RIDs conhecidos: `500` Administrador, `501` Convidado, `502` krbtgt. Contas criadas depois começam em `1000+` (`1001`, `1002`, ...).
 
 **Descobrir o nome por trás de um SID** (como no 4732, que só mostra o SID): copie o SID, coloque entre aspas na busca e abra o primeiro evento; o campo de usuário-alvo mostra o nome.
 
@@ -52,6 +52,10 @@ O *Logon ID* permite seguir tudo o que ocorreu naquele logon. Em conta local, o 
 | Sessão aberta | `new session <N> of user <usuario>` | O SSH recebe um **ID de sessão** |
 | Sessão fechada | `session closed for user <usuario>` / `Session <N> logged out` | Fim da sessão |
 
-**Correlação:** o PID do processo `sshd` liga o evento "sessão aberta" ao "sessão fechada". Na linha do evento, **View surrounding documents** mostra os eventos vizinhos, e é por onde se acha `Session <N> logged out`/`deactivated`.
+No Wazuh, o login com sucesso aparece como a regra **5715**, a senha errada de usuário existente como **5760** e a de usuário inexistente como **5710**.
 
-**Atividade dentro da sessão (Sysmon for Linux):** os eventos de processo trazem `CommandLine`, diretório atual, usuário e **`TerminalSessionId`**, igual ao número da sessão. Assim se vê o que foi digitado entre o login e o logout. Busque por `<usuario> and <N>` num intervalo curto, ou pelo comando (`ip a`, `whoami`, `cat /etc/passwd`).
+**Correlação:** o PID do processo `sshd` liga o evento "sessão aberta" ao "sessão fechada". Na linha do evento, **View surrounding documents** mostra os eventos vizinhos.
+
+## Eventos do Sysmon (WindowsVM)
+
+Busca: `data.win.system.providerName:"Microsoft-Windows-Sysmon"`. O evento **1** (*Process Create*) traz o processo (`data.win.eventdata.image`), a linha de comando (`commandLine`) e o usuário. Serve para ver o que foi executado, por exemplo `net user` e `net localgroup`.

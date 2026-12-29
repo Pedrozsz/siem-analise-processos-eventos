@@ -2,7 +2,7 @@
 
 - **Objetivo:** gerar eventos de gerenciamento de contas (habilitar a conta Convidado, criar e excluir um usuário, mudar o grupo de administradores) e de falha de login.
 - **Onde:** WindowsVM `192.168.197.130` (agente `Pedro-Windows`), **Prompt de Comando como administrador**.
-- **Quando:** 18/12/2026. Falhas de login por volta das **22:18**; contas e grupos entre **22:24 e 22:28** (horário local).
+- **Quando:** 18/12/2026 (contas, grupos e falhas de logon) e 19/12/2026 (teste da regra 100200). Falhas de login por volta das **22:18**; contas e grupos entre **22:24 e 22:28** (horário local).
 
 > O Windows do lab está em **português**, então os nomes de grupo e conta são `administradores` e `convidado` (em Windows em inglês seriam `administrators` e `guest`). O usuário de teste foi digitado como **`stundent1`**.
 
@@ -34,11 +34,7 @@ net user convidado /active:yes
 
 ## Falhas de login (evento 4625)
 
-No console da WindowsVM, tentar entrar com a **senha errada 3 vezes**. Gera 3 eventos 4625 (por volta de 22:18).
-
-## Login para gerar o evento 4624
-
-Login interativo pelo console da VM e outro por RDP, para comparar o tipo de logon.
+No console da WindowsVM, tentei entrar com a **senha errada 3 vezes**. Gerou 3 eventos 4625 (por volta de 22:18).
 
 ## Eventos observados no Wazuh
 
